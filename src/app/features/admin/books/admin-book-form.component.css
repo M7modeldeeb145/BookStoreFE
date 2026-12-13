@@ -1,0 +1,101 @@
+.form-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(260px, 320px);
+  gap: 1.5rem;
+  align-items: start;
+}
+@media (max-width: 920px) {
+  .form-layout { grid-template-columns: 1fr; }
+}
+.form-row-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+@media (max-width: 640px) {
+  .form-row-3 { grid-template-columns: 1fr; }
+}
+.preview-frame {
+  aspect-ratio: 2 / 3;
+  max-width: 220px;
+  margin: 0.75rem auto 0;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+}
+.preview-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.thumb-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+.thumb-item {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 2px solid var(--border);
+  background: var(--surface-alt);
+}
+.thumb-item.is-primary {
+  border-color: var(--accent);
+}
+.thumb-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.thumb-badge {
+  position: absolute;
+  bottom: 4px;
+  inset-inline-start: 4px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+}
+.thumb-action,
+.thumb-remove {
+  position: absolute;
+  top: 4px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  font-size: 0.78rem;
+  line-height: 1;
+  color: #fff;
+}
+.thumb-remove {
+  inset-inline-end: 4px;
+  background: rgba(185, 28, 28, 0.88);
+}
+.thumb-action {
+  inset-inline-start: 4px;
+  background: rgba(197, 155, 39, 0.92);
+}
+.url-add-row {
+  display: flex;
+  gap: 0.4rem;
+}
+.url-add-row .form-control {
+  min-width: 0;
+  flex: 1;
+}
+@media (max-width: 640px) {
+  .preview-frame { max-width: 180px; }
+  .thumb-action,
+  .thumb-remove { width: 28px; height: 28px; font-size: 0.9rem; }
+  .url-add-row { flex-direction: column; }
+  .url-add-row .btn { width: 100%; }
+}

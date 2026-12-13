@@ -1,0 +1,66 @@
+<div class="container page-section">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">{{ 'account.ordersTitle' | t }}</h1>
+      <p class="page-subtitle">{{ 'account.ordersSubtitle' | t }}</p>
+    </div>
+    <a class="btn btn-outline btn-sm" routerLink="/account/profile">{{ 'account.editProfile' | t }}</a>
+  </div>
+
+  @if (loading()) {
+    <app-loader [message]="'account.loadingOrders' | t" />
+  } @else if (orders().length === 0) {
+    <app-empty-state
+      icon="📦"
+      [title]="'account.noOrdersTitle' | t"
+      [description]="'account.noOrdersDesc' | t"
+      [actionLabel]="'account.startShopping' | t"
+      actionLink="/books"
+    />
+  } @else {
+    <div class="card table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>{{ 'account.orderNumber' | t }}</th>
+            <th>{{ 'account.date' | t }}</th>
+            <th>{{ 'account.items' | t }}</th>
+            <th>{{ 'account.payment' | t }}</th>
+            <th>{{ 'account.status' | t }}</th>
+            <th class="text-right">{{ 'account.total' | t }}</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (o of orders(); track o.id) {
+            <tr>
+              <td class="fw-600">{{ o.orderNumber }}</td>
+              <td class="text-muted">{{ o.createdAt | date:'mediumDate' }}</td>
+              <td>
+                {{ o.itemCount }} {{ (o.itemCount === 1 ? 'cart.itemOne' : 'cart.itemMany') | t }}
+              </td>
+              <td>
+                <span [class]="o.paymentStatus | statusBadgeClass">{{ i18n.paymentStatus(o.paymentStatus) }}</span>
+                <div class="small text-muted">{{ i18n.paymentMethod(o.paymentMethod) }}</div>
+              </td>
+              <td><span [class]="o.status | statusBadgeClass">{{ i18n.orderStatus(o.status) }}</span></td>
+              <td class="text-right fw-600">{{ o.total | egp }}</td>
+              <td class="text-right">
+                <a class="btn btn-outline btn-sm" [routerLink]="['/account/orders', o.id]">
+                  {{ 'account.details' | t }}
+                </a>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <app-pagination
+      [page]="page()"
+      [pageSize]="pageSize"
+      [totalCount]="totalCount()"
+      (pageChange)="load($event)"
+    />
+  }
+</div>

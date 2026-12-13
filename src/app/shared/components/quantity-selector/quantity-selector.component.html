@@ -1,0 +1,26 @@
+<div class="qty-box" [class.sm]="size === 'sm'">
+  <button
+    type="button"
+    class="qty-btn"
+    [disabled]="disabled || value <= min"
+    (click)="update(value - 1)"
+    [attr.aria-label]="i18n.t('common.decreaseQty')"
+  >−</button>
+  <input
+    type="number"
+    class="qty-input"
+    [value]="value"
+    [min]="min"
+    [max]="max"
+    [disabled]="disabled"
+    (change)="onInput($event)"
+    [attr.aria-label]="i18n.t('common.quantity')"
+  />
+  <button
+    type="button"
+    class="qty-btn"
+    [disabled]="disabled || value >= max"
+    (click)="update(value + 1)"
+    [attr.aria-label]="i18n.t('common.increaseQty')"
+  >+</button>
+</div>

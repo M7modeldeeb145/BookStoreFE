@@ -1,0 +1,15 @@
+.auth-card {
+  max-width: 440px;
+  margin: 1.5rem auto;
+  padding: 2rem;
+}
+.auth-ornament {
+  color: var(--accent);
+  font-size: 1.6rem;
+  margin-bottom: 0.25rem;
+}
+.auth-card h1 { font-size: 1.65rem; color: var(--primary); }
+@media (max-width: 480px) {
+  .auth-card { margin: 0.75rem auto; padding: 1.35rem 1.1rem; }
+  .auth-card h1 { font-size: 1.4rem; }
+}

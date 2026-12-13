@@ -1,0 +1,114 @@
+<div class="page-header">
+  <div>
+    <h1 class="page-title">{{ 'admin.books' | t }}</h1>
+    <p class="page-subtitle">{{ 'admin.booksSubtitle' | t:{ count: totalCount() } }}</p>
+  </div>
+  <a class="btn btn-primary btn-sm" routerLink="/admin/books/new">{{ 'admin.addBook' | t }}</a>
+</div>
+
+<div class="card card-body mb-3">
+  <form class="filter-bar" (ngSubmit)="load(1)">
+    <input
+      type="search"
+      class="form-control"
+      name="search"
+      [(ngModel)]="search"
+      [placeholder]="'admin.booksSearchPlaceholder' | t"
+    />
+    <select class="form-select" name="categoryId" [(ngModel)]="categoryId" (ngModelChange)="load(1)">
+      <option [ngValue]="null">{{ 'catalog.allCategories' | t }}</option>
+      @for (c of categories(); track c.id) {
+        <option [ngValue]="c.id">{{ i18n.pick(c.name, c.nameAr) }}</option>
+      }
+    </select>
+    <button type="submit" class="btn btn-primary btn-sm">{{ 'nav.search' | t }}</button>
+    @if (search || categoryId !== null) {
+      <button type="button" class="btn btn-outline btn-sm" (click)="reset()">{{ 'admin.clear' | t }}</button>
+    }
+  </form>
+</div>
+
+@if (loading()) {
+  <app-loader [message]="'admin.loadingBooks' | t" />
+} @else if (books().length === 0) {
+  <app-empty-state
+    icon="📖"
+    [title]="'admin.noBooksTitle' | t"
+    [description]="'admin.noBooksDesc' | t"
+    [actionLabel]="'admin.addBookBtn' | t"
+    actionLink="/admin/books/new"
+  />
+} @else {
+  <div class="card table-wrap">
+    <table class="table table-compact">
+      <thead>
+        <tr>
+          <th>{{ 'admin.book' | t }}</th>
+          <th>{{ 'admin.category' | t }}</th>
+          <th>{{ 'admin.price' | t }}</th>
+          <th>{{ 'admin.stock' | t }}</th>
+          <th>{{ 'account.status' | t }}</th>
+          <th class="text-right">{{ 'admin.actions' | t }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (b of books(); track b.id) {
+          <tr>
+            <td>
+              <div class="flex items-center gap-2">
+                <img class="thumb" [src]="b.coverImageUrl | imageUrl" [alt]="i18n.pick(b.title, b.titleAr)" />
+                <div>
+                  <div class="fw-600">{{ i18n.pick(b.title, b.titleAr) }}</div>
+                  <div class="small text-muted">{{ i18n.pick(b.author, b.authorAr) }}</div>
+                </div>
+              </div>
+            </td>
+            <td><span class="badge badge-neutral">{{ i18n.pick(b.categoryName, b.categoryNameAr) }}</span></td>
+            <td>
+              <span class="fw-600">{{ b.finalPrice | egp }}</span>
+              @if (b.discountPrice != null && b.discountPrice < b.price) {
+                <div class="small text-muted" style="text-decoration: line-through">
+                  {{ b.price | egp }}
+                </div>
+              }
+            </td>
+            <td>
+              <span
+                class="badge"
+                [class.badge-danger]="b.stockQuantity === 0"
+                [class.badge-warning]="b.stockQuantity > 0 && b.stockQuantity <= 5"
+                [class.badge-success]="b.stockQuantity > 5"
+              >
+                {{ b.stockQuantity }}
+              </span>
+            </td>
+            <td>
+              @if (b.isFeatured) {
+                <span class="badge badge-accent">{{ 'book.featured' | t }}</span>
+              } @else {
+                <span class="small text-muted">{{ 'book.standard' | t }}</span>
+              }
+            </td>
+            <td class="text-right">
+              <div class="flex gap-1 justify-end">
+                <a class="btn btn-outline btn-sm" [routerLink]="['/admin/books', b.id, 'edit']">
+                  {{ 'admin.edit' | t }}
+                </a>
+                <button type="button" class="btn btn-danger-outline btn-sm" (click)="deleteBook(b)">
+                  {{ 'admin.delete' | t }}
+                </button>
+              </div>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <app-pagination
+    [page]="page()"
+    [pageSize]="pageSize"
+    [totalCount]="totalCount()"
+    (pageChange)="load($event)"
+  />
+}

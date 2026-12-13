@@ -1,0 +1,69 @@
+<div class="page-header">
+  <div>
+    <h1 class="page-title">{{ 'admin.customers' | t }}</h1>
+    <p class="page-subtitle">{{ 'admin.customersSubtitle' | t:{ count: totalCount() } }}</p>
+  </div>
+</div>
+
+<div class="card card-body mb-3">
+  <form class="filter-bar" (ngSubmit)="load(1)">
+    <input
+      type="search"
+      class="form-control"
+      name="search"
+      [(ngModel)]="search"
+      [placeholder]="'admin.customersSearchPlaceholder' | t"
+    />
+    <button type="submit" class="btn btn-primary btn-sm">{{ 'nav.search' | t }}</button>
+    @if (search) {
+      <button type="button" class="btn btn-outline btn-sm" (click)="reset()">{{ 'admin.clear' | t }}</button>
+    }
+  </form>
+</div>
+
+@if (loading()) {
+  <app-loader [message]="'admin.loadingCustomers' | t" />
+} @else if (customers().length === 0) {
+  <app-empty-state icon="👥" [title]="'admin.noUsersTitle' | t" [description]="'admin.noUsersDesc' | t" />
+} @else {
+  <div class="card table-wrap">
+    <table class="table table-compact">
+      <thead>
+        <tr>
+          <th>{{ 'admin.name' | t }}</th>
+          <th>{{ 'admin.phone' | t }}</th>
+          <th>{{ 'auth.email' | t }}</th>
+          <th>{{ 'admin.address' | t }}</th>
+          <th class="text-right">{{ 'admin.orders' | t }}</th>
+          <th class="text-right">{{ 'admin.totalSpent' | t }}</th>
+          <th>{{ 'admin.lastOrder' | t }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (c of customers(); track c.id) {
+          <tr>
+            <td class="fw-600">{{ c.fullName }}</td>
+            <td>
+              <a [href]="'tel:' + c.phoneNumber">{{ c.phoneNumber }}</a>
+            </td>
+            <td class="text-muted">{{ c.email || '—' }}</td>
+            <td>
+              <div>{{ c.city }}, {{ c.country }}</div>
+              <div class="small text-muted">{{ c.addressLine }}</div>
+            </td>
+            <td class="text-right">{{ c.ordersCount }}</td>
+            <td class="text-right fw-600">{{ c.totalSpent | egp }}</td>
+            <td class="text-muted">{{ c.lastOrderAt | date:'mediumDate' }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <app-pagination
+    [page]="page()"
+    [pageSize]="pageSize"
+    [totalCount]="totalCount()"
+    (pageChange)="load($event)"
+  />
+}

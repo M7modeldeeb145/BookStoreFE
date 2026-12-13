@@ -1,44 +1,42 @@
-import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
-import { map } from 'rxjs';
-import { Book, CreateBookDto, UpdateBookDto } from '../models/book.model';
+import { Injectable, inject } from '@angular/core';
+import { Observable, map } from 'rxjs';
+import { environment } from '../../../environments/environment';
+import { ApiResponse, PagedResult } from '../models/api-response.model';
+import { BookDto, BookQuery, BookUpsertDto } from '../models/book.model';
+import { toHttpParams, unwrap, unwrapPaged } from '../utils/api.utils';
 
-@Injectable({
-  providedIn: 'root'
-})
+@Injectable({ providedIn: 'root' })
 export class BookService {
-  private apiUrl = 'https://localhost:7161/api/Books';
+  private readonly http = inject(HttpClient);
+  private readonly baseUrl = `${environment.apiUrl}/books`;
 
-  constructor(private http: HttpClient) {}
+  getBooks(query: BookQuery = {}): Observable<PagedResult<BookDto>> {
+    return this.http
+      .get<ApiResponse<BookDto[]>>(this.baseUrl, { params: toHttpParams(query) })
+      .pipe(unwrapPaged());
+  }
 
-  getBooks(): Observable<Book[]> {
-    return this.http.get<any>(this.apiUrl).pipe(
-      map(response => response.data || [])
+  getBook(id: number): Observable<BookDto> {
+    return this.http.get<ApiResponse<BookDto>>(`${this.baseUrl}/${id}`).pipe(unwrap());
+  }
+
+  /** Books from the same category, excluding the given book. */
+  getRelated(book: BookDto, count = 4): Observable<BookDto[]> {
+    return this.getBooks({ categoryId: book.categoryId, sortBy: 'bestselling', page: 1, pageSize: count + 1 }).pipe(
+      map(res => res.items.filter(b => b.id !== book.id).slice(0, count))
     );
   }
 
-  getBook(id: number): Observable<Book> {
-    return this.http.get<Book>(`${this.apiUrl}/${id}`);
+  create(body: BookUpsertDto): Observable<BookDto> {
+    return this.http.post<ApiResponse<BookDto>>(this.baseUrl, body).pipe(unwrap());
   }
 
-  createBook(book: CreateBookDto): Observable<any> {
-    return this.http.post<any>(this.apiUrl, book);
+  update(id: number, body: BookUpsertDto): Observable<BookDto> {
+    return this.http.put<ApiResponse<BookDto>>(`${this.baseUrl}/${id}`, body).pipe(unwrap());
   }
 
-  updateBook(book: UpdateBookDto): Observable<any> {
-    return this.http.put<any>(this.apiUrl, book);
-  }
-
-  deleteBook(id: number): Observable<any> {
-    return this.http.delete<any>(`${this.apiUrl}/${id}`);
-  }
-
-  reserveBook(bookId: number, customerId: number): Observable<any> {
-    return this.http.post<any>(`${this.apiUrl}/${bookId}/reserve?customer=${customerId}`, {});
-  }
-
-  returnBook(bookId: number): Observable<any> {
-    return this.http.post<any>(`${this.apiUrl}/${bookId}/return`, {});
+  delete(id: number): Observable<void> {
+    return this.http.delete<ApiResponse<unknown>>(`${this.baseUrl}/${id}`).pipe(map(() => void 0));
   }
 }

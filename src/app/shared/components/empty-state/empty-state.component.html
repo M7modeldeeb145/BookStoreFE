@@ -1,0 +1,11 @@
+<div class="empty-box card">
+  <div class="empty-icon" aria-hidden="true">{{ icon }}</div>
+  <h3 class="empty-title">{{ title || i18n.t('common.nothingYet') }}</h3>
+  @if (description) {
+    <p class="empty-desc">{{ description }}</p>
+  }
+  @if (actionLabel && actionLink) {
+    <a class="btn btn-primary mt-2" [routerLink]="actionLink">{{ actionLabel }}</a>
+  }
+  <ng-content />
+</div>

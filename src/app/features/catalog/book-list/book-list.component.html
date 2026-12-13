@@ -1,0 +1,143 @@
+<div class="container page-section">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">{{ 'catalog.title' | t }}</h1>
+      <p class="page-subtitle">
+        @if (!loading()) {
+          {{ 'catalog.showing' | t:{
+            shown: books().length,
+            total: totalCount(),
+            unit: i18n.t(totalCount() === 1 ? 'catalog.unitOne' : 'catalog.unitMany')
+          } }}
+        }
+      </p>
+    </div>
+
+    <div class="toolbar-right">
+      <button type="button" class="btn btn-outline btn-sm filter-toggle" (click)="filtersOpen.set(!filtersOpen())">
+        {{ (filtersOpen() ? 'catalog.hideFilters' : 'catalog.filters') | t }}
+      </button>
+      <select
+        class="form-select sort-select"
+        [ngModel]="sortBy"
+        (ngModelChange)="onSortChange($event)"
+        [attr.aria-label]="'catalog.sortAria' | t"
+      >
+        @for (opt of sortOptions; track opt.value) {
+          <option [value]="opt.value">{{ opt.labelKey | t }}</option>
+        }
+      </select>
+    </div>
+  </div>
+
+  <div class="catalog-layout">
+    <aside class="filters-sidebar card" [class.open]="filtersOpen()">
+      <div class="card-body">
+        <div class="filter-head">
+          <h3>{{ 'catalog.filters' | t }}</h3>
+          @if (hasActiveFilters) {
+            <button type="button" class="clear-link" (click)="clearFilters()">
+              {{ 'catalog.resetAll' | t }}
+            </button>
+          }
+        </div>
+
+        <form (ngSubmit)="applyFilters()">
+          <div class="form-group">
+            <label class="form-label" for="search">{{ 'catalog.searchLabel' | t }}</label>
+            <input
+              id="search"
+              type="search"
+              class="form-control"
+              name="search"
+              [(ngModel)]="search"
+              [placeholder]="'catalog.searchPlaceholder' | t"
+            />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="category">{{ 'catalog.categoryLabel' | t }}</label>
+            <select id="category" class="form-select" name="categoryId" [(ngModel)]="categoryId">
+              <option [ngValue]="null">{{ 'catalog.allCategories' | t }}</option>
+              @for (cat of categories(); track cat.id) {
+                <option [ngValue]="cat.id">{{ i18n.pick(cat.name, cat.nameAr) }} ({{ cat.bookCount }})</option>
+              }
+            </select>
+          </div>
+
+          <div class="form-group">
+            <span class="form-label">{{ 'catalog.priceRange' | t }}</span>
+            <div class="price-inputs">
+              <input
+                type="number"
+                class="form-control"
+                name="minPrice"
+                [(ngModel)]="minPrice"
+                min="0"
+                step="1"
+                [placeholder]="'catalog.min' | t"
+              />
+              <span class="text-muted">–</span>
+              <input
+                type="number"
+                class="form-control"
+                name="maxPrice"
+                [(ngModel)]="maxPrice"
+                min="0"
+                step="1"
+                [placeholder]="'catalog.max' | t"
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="checkbox-label">
+              <input type="checkbox" name="inStock" [(ngModel)]="inStock" />
+              <span>{{ 'catalog.inStockOnly' | t }}</span>
+            </label>
+          </div>
+
+          <div class="form-group">
+            <label class="checkbox-label">
+              <input type="checkbox" name="featured" [(ngModel)]="featured" />
+              <span>{{ 'catalog.featuredOnly' | t }}</span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">{{ 'catalog.applyFilters' | t }}</button>
+        </form>
+      </div>
+    </aside>
+
+    <section class="catalog-results">
+      @if (loading()) {
+        <app-loader [message]="'catalog.searching' | t" />
+      } @else if (books().length === 0) {
+        <app-empty-state
+          icon="🔎"
+          [title]="'catalog.noMatchTitle' | t"
+          [description]="'catalog.noMatchDesc' | t"
+        >
+          @if (hasActiveFilters) {
+            <button type="button" class="btn btn-outline mt-2" (click)="clearFilters()">
+              {{ 'catalog.clearFilters' | t }}
+            </button>
+          }
+        </app-empty-state>
+      } @else {
+        <div class="catalog-grid">
+          @for (book of books(); track book.id) {
+            <app-book-card [book]="book" />
+          }
+        </div>
+
+        <app-pagination
+          [page]="page()"
+          [pageSize]="pageSize"
+          [totalCount]="totalCount()"
+          (pageChange)="onPageChange($event)"
+        />
+      }
+    </section>
+  </div>
+</div>

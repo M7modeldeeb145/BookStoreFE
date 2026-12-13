@@ -1,0 +1,34 @@
+<div class="container page-section">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">{{ 'categories.title' | t }}</h1>
+      <p class="page-subtitle">{{ 'categories.subtitle' | t }}</p>
+    </div>
+    <a class="btn btn-outline" routerLink="/books">{{ 'home.browseAll' | t }}</a>
+  </div>
+
+  @if (loading()) {
+    <app-loader [message]="'categories.loading' | t" />
+  } @else if (categories().length === 0) {
+    <app-empty-state [title]="'categories.emptyTitle' | t" [description]="'categories.emptyDesc' | t" />
+  } @else {
+    <div class="cat-grid">
+      @for (cat of categories(); track cat.id) {
+        <a class="cat-card card" [routerLink]="['/books']" [queryParams]="{ categoryId: cat.id }">
+          <div class="cat-top">
+            <h3>{{ i18n.pick(cat.name, cat.nameAr) }}</h3>
+            <span class="badge badge-primary">
+              {{ cat.bookCount }} {{ (cat.bookCount === 1 ? 'catalog.unitOne' : 'catalog.unitMany') | t }}
+            </span>
+          </div>
+          @if (i18n.pick(cat.description, cat.descriptionAr)) {
+            <p class="cat-desc">{{ i18n.pick(cat.description, cat.descriptionAr) }}</p>
+          }
+          <span class="cat-cta">
+            {{ 'categories.explore' | t }} {{ i18n.isRtl() ? '←' : '→' }}
+          </span>
+        </a>
+      }
+    </div>
+  }
+</div>

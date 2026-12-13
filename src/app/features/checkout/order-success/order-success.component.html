@@ -1,0 +1,72 @@
+<div class="container page-section">
+  @if (loading()) {
+    <app-loader [message]="'orderSuccess.loading' | t" />
+  } @else {
+    @if (order(); as o) {
+      <div class="success-wrap">
+        <div class="card card-body text-center hero-card">
+          <div class="check-circle" aria-hidden="true">✓</div>
+          <h1>{{ 'orderSuccess.title' | t }}</h1>
+          <p class="text-muted mt-1">
+            {{ 'orderSuccess.placedOn' | t:{ orderNumber: o.orderNumber, date: (o.createdAt | date:'medium') ?? '' } }}
+          </p>
+          <div class="badges-center mt-2">
+            <span [class]="o.status | statusBadgeClass">
+              {{ 'orderSuccess.orderLabel' | t }} {{ i18n.orderStatus(o.status) }}
+            </span>
+            <span [class]="o.paymentStatus | statusBadgeClass">
+              {{ 'orderSuccess.paymentLabel' | t }} {{ i18n.paymentStatus(o.paymentStatus) }}
+            </span>
+            <span class="badge badge-neutral">{{ i18n.paymentMethod(o.paymentMethod) }}</span>
+          </div>
+        </div>
+
+        <div class="card card-body mt-3">
+          <h3>{{ 'cart.orderSummary' | t }}</h3>
+          <div class="items-list mt-2">
+            @for (item of o.items; track item.id) {
+              <div class="item-line">
+                <div>
+                  <strong>{{ i18n.pick(item.bookTitle, item.bookTitleAr) }}</strong>
+                  <span class="text-muted small"> × {{ item.quantity }}</span>
+                </div>
+                <span>{{ item.lineTotal | egp }}</span>
+              </div>
+            }
+          </div>
+          <hr class="divider" />
+          <div class="totals">
+            <div><span>{{ 'cart.subtotal' | t }}</span><span>{{ o.subtotal | egp }}</span></div>
+            <div>
+              <span>{{ 'cart.shipping' | t }}</span>
+              <span>{{ o.shippingFee === 0 ? ('cart.free' | t) : (o.shippingFee | egp) }}</span>
+            </div>
+            <div class="grand"><span>{{ 'cart.total' | t }}</span><span>{{ o.total | egp }}</span></div>
+          </div>
+
+          <hr class="divider" />
+          <h4>{{ 'orderSuccess.shippingTo' | t }}</h4>
+          <p class="small text-muted mt-1">
+            {{ o.shippingAddress.fullName }} · {{ o.shippingAddress.phoneNumber }}<br />
+            {{ o.shippingAddress.addressLine }}, {{ o.shippingAddress.city }}, {{ o.shippingAddress.country }}
+            @if (o.shippingAddress.postalCode) {
+              <span> {{ o.shippingAddress.postalCode }}</span>
+            }
+          </p>
+
+          <div class="actions mt-3">
+            <a class="btn btn-primary" routerLink="/books">{{ 'cart.continueShopping' | t }}</a>
+          </div>
+        </div>
+      </div>
+    } @else {
+      <app-empty-state
+        icon="📦"
+        [title]="'orderSuccess.notFoundTitle' | t"
+        [description]="'orderSuccess.notFoundDesc' | t"
+        [actionLabel]="'cart.continueShopping' | t"
+        actionLink="/books"
+      />
+    }
+  }
+</div>

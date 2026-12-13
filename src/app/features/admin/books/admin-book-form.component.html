@@ -1,0 +1,283 @@
+<div class="page-header">
+  <div>
+    <h1 class="page-title">{{ (isEdit() ? 'admin.editBookTitle' : 'admin.newBookTitle') | t }}</h1>
+    <p class="page-subtitle">{{ 'admin.bookFormSubtitle' | t }}</p>
+  </div>
+  <a class="btn btn-outline btn-sm" routerLink="/admin/books">
+    {{ i18n.isRtl() ? '→' : '←' }} {{ 'admin.backToBooks' | t }}
+  </a>
+</div>
+
+@if (loading()) {
+  <app-loader [message]="'admin.loadingBook' | t" />
+} @else {
+  <form [formGroup]="form" (ngSubmit)="save()" class="form-layout">
+    <div class="card card-body">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="title">{{ 'admin.titleEn' | t }} <span class="req">*</span></label>
+          <input
+            id="title"
+            type="text"
+            class="form-control"
+            formControlName="title"
+            [class.is-invalid]="isInvalid('title')"
+          />
+          @if (isInvalid('title')) {
+            <span class="form-error">{{ 'admin.titleRequired' | t }}</span>
+          }
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="titleAr">{{ 'admin.titleAr' | t }}</label>
+          <input
+            id="titleAr"
+            type="text"
+            dir="rtl"
+            class="form-control"
+            formControlName="titleAr"
+            placeholder="مصحف المدينة المنورة..."
+          />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="author">{{ 'admin.authorEn' | t }} <span class="req">*</span></label>
+          <input
+            id="author"
+            type="text"
+            class="form-control"
+            formControlName="author"
+            [class.is-invalid]="isInvalid('author')"
+          />
+          @if (isInvalid('author')) {
+            <span class="form-error">{{ 'admin.authorRequired' | t }}</span>
+          }
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="authorAr">{{ 'admin.authorAr' | t }}</label>
+          <input
+            id="authorAr"
+            type="text"
+            dir="rtl"
+            class="form-control"
+            formControlName="authorAr"
+            placeholder="مجمع الملك فهد لطباعة المصحف الشريف..."
+          />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="categoryId">{{ 'admin.category' | t }} <span class="req">*</span></label>
+          <select
+            id="categoryId"
+            class="form-select"
+            formControlName="categoryId"
+            [class.is-invalid]="isInvalid('categoryId')"
+          >
+            <option [ngValue]="null">{{ 'admin.selectCategory' | t }}</option>
+            @for (c of categories(); track c.id) {
+              <option [ngValue]="c.id">{{ i18n.pick(c.name, c.nameAr) }}</option>
+            }
+          </select>
+          @if (isInvalid('categoryId')) {
+            <span class="form-error">{{ 'admin.categoryRequired' | t }}</span>
+          }
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="isbn">{{ 'book.isbn' | t }}</label>
+          <input id="isbn" type="text" class="form-control" formControlName="isbn" placeholder="978-..." />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="description">{{ 'admin.descriptionEn' | t }}</label>
+        <textarea
+          id="description"
+          class="form-textarea"
+          rows="3"
+          formControlName="description"
+          [placeholder]="'admin.descriptionEnPlaceholder' | t"
+        ></textarea>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="descriptionAr">{{ 'admin.descriptionAr' | t }}</label>
+        <textarea
+          id="descriptionAr"
+          dir="rtl"
+          class="form-textarea"
+          rows="3"
+          formControlName="descriptionAr"
+          [placeholder]="'admin.descriptionArPlaceholder' | t"
+        ></textarea>
+      </div>
+
+      <div class="form-row-3">
+        <div class="form-group">
+          <label class="form-label" for="price">{{ 'admin.priceUsd' | t }} <span class="req">*</span></label>
+          <input
+            id="price"
+            type="number"
+            step="0.01"
+            min="0"
+            class="form-control"
+            formControlName="price"
+            [class.is-invalid]="isInvalid('price')"
+          />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="discountPrice">{{ 'admin.discountPrice' | t }}</label>
+          <input
+            id="discountPrice"
+            type="number"
+            step="0.01"
+            min="0"
+            class="form-control"
+            formControlName="discountPrice"
+          />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="stockQuantity">{{ 'admin.stockQuantity' | t }} <span class="req">*</span></label>
+          <input
+            id="stockQuantity"
+            type="number"
+            min="0"
+            step="1"
+            class="form-control"
+            formControlName="stockQuantity"
+            [class.is-invalid]="isInvalid('stockQuantity')"
+          />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="publisher">{{ 'book.publisher' | t }}</label>
+          <input id="publisher" type="text" class="form-control" formControlName="publisher" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="publishedDate">{{ 'admin.publishedDate' | t }}</label>
+          <input id="publishedDate" type="date" class="form-control" formControlName="publishedDate" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="pageCount">{{ 'admin.pageCount' | t }}</label>
+          <input id="pageCount" type="number" min="1" class="form-control" formControlName="pageCount" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="language">{{ 'book.language' | t }}</label>
+          <input
+            id="language"
+            type="text"
+            class="form-control"
+            formControlName="language"
+            [placeholder]="'admin.languagePlaceholder' | t"
+          />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="checkbox-label">
+          <input type="checkbox" formControlName="isFeatured" />
+          <span>{{ 'admin.featureOnHome' | t }}</span>
+        </label>
+      </div>
+
+      <div class="flex gap-2 mt-3">
+        <button type="submit" class="btn btn-primary" [disabled]="saving() || uploading()">
+          {{ (saving() ? 'account.saving' : isEdit() ? 'account.saveChanges' : 'admin.createBook') | t }}
+        </button>
+        <a class="btn btn-outline" routerLink="/admin/books">{{ 'admin.cancel' | t }}</a>
+      </div>
+    </div>
+
+    <aside class="card card-body">
+      <h3>{{ 'admin.mushafImages' | t:{ count: images().length } }}</h3>
+      <div class="preview-frame mt-2">
+        <img [src]="(images()[0] || '') | imageUrl" alt="Cover preview" />
+      </div>
+
+      @if (images().length > 0) {
+        <div class="thumb-grid mt-3">
+          @for (url of images(); track url; let i = $index) {
+            <div class="thumb-item" [class.is-primary]="i === 0">
+              <img [src]="url | imageUrl" alt="Mushaf image" />
+              @if (i === 0) {
+                <span class="thumb-badge">{{ 'admin.primaryCover' | t }}</span>
+              } @else {
+                <button
+                  type="button"
+                  class="thumb-action"
+                  (click)="setAsCover(i)"
+                  [title]="'admin.setAsCover' | t"
+                >
+                  ★
+                </button>
+              }
+              <button
+                type="button"
+                class="thumb-remove"
+                (click)="removeImage(i)"
+                [title]="'admin.removeImage' | t"
+                [attr.aria-label]="'admin.removeImage' | t"
+              >
+                ×
+              </button>
+            </div>
+          }
+        </div>
+      } @else {
+        <p class="small text-muted mt-2">{{ 'admin.noImagesYet' | t }}</p>
+      }
+
+      <div class="form-group mt-3">
+        <label class="form-label" for="coverFiles">{{ 'admin.uploadMultipleFiles' | t }}</label>
+        <input
+          id="coverFiles"
+          type="file"
+          multiple
+          accept="image/jpeg,image/png,image/webp,image/gif,image/svg+xml"
+          class="form-control"
+          [disabled]="uploading() || images().length >= maxImages"
+          (change)="onFilesSelected($event)"
+        />
+        <span class="form-hint">
+          {{ (uploading() ? 'admin.uploadingImage' : 'admin.uploadMultipleHint') | t }}
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="imageUrlInput">{{ 'admin.addImageUrl' | t }}</label>
+        <div class="url-add-row">
+          <input
+            id="imageUrlInput"
+            type="text"
+            class="form-control"
+            formControlName="coverImageUrl"
+            placeholder="https://... or /uploads/books/..."
+            (keydown.enter)="$event.preventDefault(); addImageUrl()"
+          />
+          <button
+            type="button"
+            class="btn btn-outline btn-sm"
+            [disabled]="images().length >= maxImages"
+            (click)="addImageUrl()"
+          >
+            {{ 'admin.addUrlBtn' | t }}
+          </button>
+        </div>
+      </div>
+    </aside>
+  </form>
+}

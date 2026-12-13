@@ -1,0 +1,138 @@
+<div class="page-header">
+  <div>
+    <h1 class="page-title">{{ 'admin.categories' | t }}</h1>
+    <p class="page-subtitle">{{ 'admin.categoriesSubtitle' | t }}</p>
+  </div>
+</div>
+
+<div class="card card-body mb-3">
+  <h3 class="mb-2">{{ 'admin.addCategory' | t }}</h3>
+  <form class="add-form" (ngSubmit)="create()">
+    <div class="form-row">
+      <input
+        type="text"
+        class="form-control"
+        name="newName"
+        [(ngModel)]="newName"
+        [placeholder]="'admin.catNameEnPlaceholder' | t"
+        required
+      />
+      <input
+        type="text"
+        dir="rtl"
+        class="form-control"
+        name="newNameAr"
+        [(ngModel)]="newNameAr"
+        [placeholder]="'admin.catNameArPlaceholder' | t"
+      />
+    </div>
+    <div class="form-row mt-2">
+      <input
+        type="text"
+        class="form-control"
+        name="newDescription"
+        [(ngModel)]="newDescription"
+        [placeholder]="'admin.catDescEnPlaceholder' | t"
+      />
+      <input
+        type="text"
+        dir="rtl"
+        class="form-control"
+        name="newDescriptionAr"
+        [(ngModel)]="newDescriptionAr"
+        [placeholder]="'admin.catDescArPlaceholder' | t"
+      />
+    </div>
+    <div class="mt-2">
+      <button type="submit" class="btn btn-primary btn-sm" [disabled]="creating() || !newName.trim()">
+        {{ (creating() ? 'admin.adding' : 'admin.addBtn') | t }}
+      </button>
+    </div>
+  </form>
+</div>
+
+@if (loading()) {
+  <app-loader [message]="'categories.loading' | t" />
+} @else if (categories().length === 0) {
+  <app-empty-state icon="🏷️" [title]="'categories.emptyTitle' | t" [description]="'admin.noCategoriesDesc' | t" />
+} @else {
+  <div class="card table-wrap">
+    <table class="table table-compact">
+      <thead>
+        <tr>
+          <th>{{ 'admin.name' | t }}</th>
+          <th>{{ 'admin.arabicName' | t }}</th>
+          <th>{{ 'admin.description' | t }}</th>
+          <th>{{ 'admin.books' | t }}</th>
+          <th class="text-right">{{ 'admin.actions' | t }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (cat of categories(); track cat.id) {
+          <tr>
+            @if (editingId() === cat.id) {
+              <td>
+                <input type="text" class="form-control" [(ngModel)]="editName" name="editName" />
+              </td>
+              <td>
+                <input type="text" dir="rtl" class="form-control" [(ngModel)]="editNameAr" name="editNameAr" />
+              </td>
+              <td>
+                <div class="edit-desc-stack">
+                  <input
+                    type="text"
+                    class="form-control"
+                    [(ngModel)]="editDescription"
+                    name="editDesc"
+                    [placeholder]="'admin.catDescEnPlaceholder' | t"
+                  />
+                  <input
+                    type="text"
+                    dir="rtl"
+                    class="form-control"
+                    [(ngModel)]="editDescriptionAr"
+                    name="editDescAr"
+                    [placeholder]="'admin.catDescArPlaceholder' | t"
+                  />
+                </div>
+              </td>
+              <td><span class="badge badge-neutral">{{ cat.bookCount }}</span></td>
+              <td class="text-right">
+                <div class="flex gap-1 justify-end">
+                  <button
+                    type="button"
+                    class="btn btn-primary btn-sm"
+                    [disabled]="savingId() === cat.id || !editName.trim()"
+                    (click)="saveEdit(cat.id)"
+                  >{{ 'admin.save' | t }}</button>
+                  <button type="button" class="btn btn-outline btn-sm" (click)="cancelEdit()">
+                    {{ 'admin.cancel' | t }}
+                  </button>
+                </div>
+              </td>
+            } @else {
+              <td class="fw-600">{{ cat.name }}</td>
+              <td dir="rtl" class="fw-600">{{ cat.nameAr || '—' }}</td>
+              <td class="text-muted">{{ i18n.pick(cat.description, cat.descriptionAr) || '—' }}</td>
+              <td><span class="badge badge-neutral">{{ cat.bookCount }}</span></td>
+              <td class="text-right">
+                <div class="flex gap-1 justify-end">
+                  <button type="button" class="btn btn-outline btn-sm" (click)="startEdit(cat)">
+                    {{ 'admin.edit' | t }}
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-danger-outline btn-sm"
+                    [disabled]="cat.bookCount > 0"
+                    [title]="i18n.t(cat.bookCount > 0 ? 'admin.categoryHasBooks' : 'admin.deleteCategoryTitle')"
+                    (click)="remove(cat)"
+                  >{{ 'admin.delete' | t }}</button>
+                </div>
+              </td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}

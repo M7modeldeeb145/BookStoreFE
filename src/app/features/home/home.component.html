@@ -1,0 +1,140 @@
+<section class="hero">
+  <div class="hero-pattern islamic-pattern" aria-hidden="true"></div>
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <div class="hero-bismillah" lang="ar" dir="rtl">{{ 'home.bismillah' | t }}</div>
+      <span class="hero-kicker">
+        <span class="ornament" aria-hidden="true">۞</span>
+        {{ 'home.kicker' | t }}
+      </span>
+      <h1>{{ 'home.heroTitle' | t }}</h1>
+      <p>{{ 'home.heroDesc' | t }}</p>
+      <div class="hero-actions">
+        <a class="btn btn-accent btn-lg" routerLink="/books">{{ 'home.browseAll' | t }}</a>
+        <a
+          class="btn hero-outline-btn btn-lg"
+          routerLink="/books"
+          [queryParams]="{ sortBy: 'bestselling' }"
+        >
+          {{ 'home.shopBestsellers' | t }}
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-perks">
+      <div class="perk">
+        <span class="perk-ico" aria-hidden="true">📦</span>
+        <div>
+          <strong>{{ 'home.perkShippingTitle' | t }}</strong>
+          <span>{{ 'home.perkShippingDesc' | t }}</span>
+        </div>
+      </div>
+      <div class="perk">
+        <span class="perk-ico" aria-hidden="true">۞</span>
+        <div>
+          <strong>{{ 'home.perkQualityTitle' | t }}</strong>
+          <span>{{ 'home.perkQualityDesc' | t }}</span>
+        </div>
+      </div>
+      <div class="perk">
+        <span class="perk-ico" aria-hidden="true">💳</span>
+        <div>
+          <strong>{{ 'home.perkCheckoutTitle' | t }}</strong>
+          <span>{{ 'home.perkCheckoutDesc' | t }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  @if (categories().length > 0) {
+    <section class="home-section">
+      <div class="section-head">
+        <div>
+          <h2>{{ 'home.browseCategoryTitle' | t }}</h2>
+          <p class="text-muted small">{{ 'home.browseCategorySub' | t }}</p>
+        </div>
+        <a class="view-all" routerLink="/categories">
+          {{ 'home.allCategories' | t }} {{ i18n.isRtl() ? '←' : '→' }}
+        </a>
+      </div>
+      <div class="category-chips">
+        @for (cat of categories(); track cat.id) {
+          <a
+            class="cat-chip"
+            [routerLink]="['/books']"
+            [queryParams]="{ categoryId: cat.id }"
+          >
+            <span>{{ i18n.pick(cat.name, cat.nameAr) }}</span>
+            <span class="chip-count">{{ cat.bookCount }}</span>
+          </a>
+        }
+      </div>
+    </section>
+  }
+
+  @if (loading()) {
+    <app-loader [message]="'home.loading' | t" />
+  } @else {
+    @if (featured().length > 0) {
+      <div class="gold-divider" aria-hidden="true"><span class="ornament">۞</span></div>
+      <section class="home-section">
+        <div class="section-head">
+          <div>
+            <h2>{{ 'home.featuredTitle' | t }}</h2>
+            <p class="text-muted small">{{ 'home.featuredSub' | t }}</p>
+          </div>
+          <a class="view-all" routerLink="/books" [queryParams]="{ featured: true }">
+            {{ 'home.viewAll' | t }} {{ i18n.isRtl() ? '←' : '→' }}
+          </a>
+        </div>
+        <div class="book-grid">
+          @for (book of featured(); track book.id) {
+            <app-book-card [book]="book" />
+          }
+        </div>
+      </section>
+    }
+
+    @if (newArrivals().length > 0) {
+      <div class="gold-divider" aria-hidden="true"><span class="ornament">۞</span></div>
+      <section class="home-section">
+        <div class="section-head">
+          <div>
+            <h2>{{ 'home.newArrivalsTitle' | t }}</h2>
+            <p class="text-muted small">{{ 'home.newArrivalsSub' | t }}</p>
+          </div>
+          <a class="view-all" routerLink="/books" [queryParams]="{ sortBy: 'newest' }">
+            {{ 'home.viewAll' | t }} {{ i18n.isRtl() ? '←' : '→' }}
+          </a>
+        </div>
+        <div class="book-grid">
+          @for (book of newArrivals(); track book.id) {
+            <app-book-card [book]="book" />
+          }
+        </div>
+      </section>
+    }
+
+    @if (bestsellers().length > 0) {
+      <div class="gold-divider" aria-hidden="true"><span class="ornament">۞</span></div>
+      <section class="home-section">
+        <div class="section-head">
+          <div>
+            <h2>{{ 'home.bestsellersTitle' | t }}</h2>
+            <p class="text-muted small">{{ 'home.bestsellersSub' | t }}</p>
+          </div>
+          <a class="view-all" routerLink="/books" [queryParams]="{ sortBy: 'bestselling' }">
+            {{ 'home.viewAll' | t }} {{ i18n.isRtl() ? '←' : '→' }}
+          </a>
+        </div>
+        <div class="book-grid">
+          @for (book of bestsellers(); track book.id) {
+            <app-book-card [book]="book" />
+          }
+        </div>
+      </section>
+    }
+  }
+</div>

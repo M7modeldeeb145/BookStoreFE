@@ -1,0 +1,59 @@
+<article class="book-card card" [class.out-of-stock]="book.stockQuantity <= 0">
+  <a class="cover-link" [routerLink]="['/books', book.id]">
+    <div class="cover-wrap">
+      <img
+        [src]="book.coverImageUrl | imageUrl"
+        [alt]="displayTitle"
+        loading="lazy"
+        class="cover-img"
+      />
+      @if (discountPercent > 0) {
+        <span class="cover-badge discount">-{{ discountPercent }}%</span>
+      }
+      @if (book.stockQuantity <= 0) {
+        <span class="cover-badge oos">{{ 'book.outOfStock' | t }}</span>
+      } @else if (book.isFeatured) {
+        <span class="cover-badge featured">{{ 'book.featured' | t }}</span>
+      }
+    </div>
+  </a>
+
+  <div class="card-content">
+    <a class="category-label" [routerLink]="['/books']" [queryParams]="{ categoryId: book.categoryId }">
+      {{ displayCategory }}
+    </a>
+    <h3 class="book-title">
+      <a [routerLink]="['/books', book.id]">{{ displayTitle }}</a>
+    </h3>
+    <p class="book-author">{{ displayAuthor }}</p>
+
+    <div class="rating-row">
+      <app-star-rating
+        [rating]="book.averageRating"
+        [count]="book.reviewCount"
+        [showValue]="true"
+        size="sm"
+      />
+    </div>
+
+    <div class="card-footer">
+      <div class="price-block">
+        <span class="price-final">{{ book.finalPrice | egp }}</span>
+        @if (hasDiscount) {
+          <span class="price-old">{{ book.price | egp }}</span>
+        }
+      </div>
+
+      <button
+        type="button"
+        class="btn btn-sm"
+        [class.btn-primary]="book.stockQuantity > 0"
+        [class.btn-outline]="book.stockQuantity <= 0"
+        [disabled]="book.stockQuantity <= 0"
+        (click)="addToCart()"
+      >
+        {{ (book.stockQuantity > 0 ? 'book.add' : 'book.soldOut') | t }}
+      </button>
+    </div>
+  </div>
+</article>

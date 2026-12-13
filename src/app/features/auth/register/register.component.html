@@ -1,0 +1,82 @@
+<div class="container page-section">
+  <div class="auth-card card card-body">
+    <div class="auth-ornament" aria-hidden="true">۞</div>
+    <h1>{{ 'auth.registerTitle' | t }}</h1>
+    <p class="text-muted small mt-1">{{ 'auth.registerSubtitle' | t }}</p>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" class="mt-3">
+      <div class="form-group">
+        <label class="form-label" for="fullName">{{ 'checkout.fullName' | t }} <span class="req">*</span></label>
+        <input
+          id="fullName"
+          type="text"
+          class="form-control"
+          formControlName="fullName"
+          [class.is-invalid]="isInvalid('fullName')"
+        />
+        @if (isInvalid('fullName')) {
+          <span class="form-error">{{ 'checkout.fullNameRequired' | t }}</span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="email">{{ 'auth.email' | t }} <span class="req">*</span></label>
+        <input
+          id="email"
+          type="email"
+          class="form-control"
+          formControlName="email"
+          autocomplete="email"
+          [class.is-invalid]="isInvalid('email')"
+        />
+        @if (isInvalid('email')) {
+          <span class="form-error">{{ 'auth.emailInvalid' | t }}</span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="phoneNumber">{{ 'auth.phoneOptional' | t }}</label>
+        <input id="phoneNumber" type="tel" class="form-control" formControlName="phoneNumber" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="password">{{ 'auth.password' | t }} <span class="req">*</span></label>
+        <input
+          id="password"
+          type="password"
+          class="form-control"
+          formControlName="password"
+          autocomplete="new-password"
+          [class.is-invalid]="isInvalid('password')"
+        />
+        @if (isInvalid('password')) {
+          <span class="form-error">{{ 'auth.passwordMinLength' | t }}</span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="confirmPassword">{{ 'auth.confirmPassword' | t }} <span class="req">*</span></label>
+        <input
+          id="confirmPassword"
+          type="password"
+          class="form-control"
+          formControlName="confirmPassword"
+          autocomplete="new-password"
+          [class.is-invalid]="isInvalid('confirmPassword') || (form.hasError('mismatch') && form.controls.confirmPassword.touched)"
+        />
+        @if (form.hasError('mismatch') && form.controls.confirmPassword.touched) {
+          <span class="form-error">{{ 'auth.passwordMismatch' | t }}</span>
+        }
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block btn-lg mt-2" [disabled]="submitting()">
+        {{ (submitting() ? 'auth.creatingAccount' : 'auth.createAccountBtn') | t }}
+      </button>
+    </form>
+
+    <p class="small text-muted text-center mt-3">
+      {{ 'auth.alreadyHaveAccount' | t }}
+      <a routerLink="/login" [queryParams]="returnUrl ? { returnUrl } : {}">{{ 'nav.signIn' | t }}</a>
+    </p>
+  </div>
+</div>

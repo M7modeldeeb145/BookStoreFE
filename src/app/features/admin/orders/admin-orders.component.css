@@ -1,0 +1,14 @@
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+}
+.filter-bar .form-control { flex: 1; min-width: 220px; }
+.filter-bar .form-select { width: 180px; }
+@media (max-width: 640px) {
+  .filter-bar { flex-direction: column; align-items: stretch; }
+  .filter-bar .form-control,
+  .filter-bar .form-select,
+  .filter-bar .btn { width: 100%; min-width: 0; }
+}

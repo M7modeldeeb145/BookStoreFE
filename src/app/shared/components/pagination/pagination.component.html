@@ -1,0 +1,32 @@
+@if (totalPages > 1) {
+  <nav class="pagination" aria-label="Pagination">
+    <button
+      type="button"
+      class="page-btn"
+      [disabled]="page <= 1"
+      (click)="go(page - 1)"
+    >{{ i18n.isRtl() ? '→' : '←' }} {{ 'common.prev' | t }}</button>
+
+    <div class="page-numbers">
+      @for (item of visiblePages; track $index) {
+        @if (item === '...') {
+          <span class="ellipsis">…</span>
+        } @else {
+          <button
+            type="button"
+            class="page-btn num"
+            [class.active]="item === page"
+            (click)="go(item)"
+          >{{ item }}</button>
+        }
+      }
+    </div>
+
+    <button
+      type="button"
+      class="page-btn"
+      [disabled]="page >= totalPages"
+      (click)="go(page + 1)"
+    >{{ 'common.next' | t }} {{ i18n.isRtl() ? '←' : '→' }}</button>
+  </nav>
+}

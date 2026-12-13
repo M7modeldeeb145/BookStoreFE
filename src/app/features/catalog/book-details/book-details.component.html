@@ -1,0 +1,229 @@
+<div class="container page-section">
+  @if (loading()) {
+    <app-loader [message]="'book.loadingDetails' | t" />
+  } @else {
+    @if (book(); as b) {
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a routerLink="/">{{ 'nav.home' | t }}</a>
+        <span>/</span>
+        <a routerLink="/books">{{ 'nav.catalog' | t }}</a>
+        <span>/</span>
+        <a [routerLink]="['/books']" [queryParams]="{ categoryId: b.categoryId }">
+          {{ i18n.pick(b.categoryName, b.categoryNameAr) }}
+        </a>
+        <span>/</span>
+        <span>{{ i18n.pick(b.title, b.titleAr) }}</span>
+      </nav>
+
+      <div class="detail-grid card">
+        <div class="cover-col">
+          <div class="cover-frame">
+            <img
+              [src]="(activeImage() || b.coverImageUrl) | imageUrl"
+              [alt]="i18n.pick(b.title, b.titleAr)"
+            />
+          </div>
+          @if (galleryImages().length > 1) {
+            <div class="gallery-thumbs">
+              @for (img of galleryImages(); track img) {
+                <button
+                  type="button"
+                  class="gallery-thumb"
+                  [class.active]="activeImage() === img"
+                  (click)="activeImage.set(img)"
+                >
+                  <img [src]="img | imageUrl" [alt]="i18n.pick(b.title, b.titleAr)" />
+                </button>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="info-col">
+          <div class="badges-row">
+            <a class="badge badge-primary" [routerLink]="['/books']" [queryParams]="{ categoryId: b.categoryId }">
+              {{ i18n.pick(b.categoryName, b.categoryNameAr) }}
+            </a>
+            @if (b.isFeatured) {
+              <span class="badge badge-accent">{{ 'book.featured' | t }}</span>
+            }
+            @if (b.stockQuantity <= 0) {
+              <span class="badge badge-danger">{{ 'book.outOfStock' | t }}</span>
+            } @else if (b.stockQuantity <= 5) {
+              <span class="badge badge-warning">{{ 'book.onlyLeft' | t:{ count: b.stockQuantity } }}</span>
+            } @else {
+              <span class="badge badge-success">{{ 'book.inStockCount' | t:{ count: b.stockQuantity } }}</span>
+            }
+          </div>
+
+          <h1 class="book-heading">{{ i18n.pick(b.title, b.titleAr) }}</h1>
+          <p class="book-by">
+            {{ 'book.by' | t }} <strong>{{ i18n.pick(b.author, b.authorAr) }}</strong>
+          </p>
+
+          <div class="rating-summary">
+            <app-star-rating [rating]="b.averageRating" [count]="b.reviewCount" [showValue]="true" />
+            @if (b.soldCount > 0) {
+              <span class="text-muted small">· {{ 'book.soldCount' | t:{ count: b.soldCount } }}</span>
+            }
+          </div>
+
+          <div class="price-panel">
+            <span class="final-price">{{ b.finalPrice | egp }}</span>
+            @if (b.discountPrice != null && b.discountPrice < b.price) {
+              <span class="orig-price">{{ b.price | egp }}</span>
+              <span class="badge badge-danger">
+                {{ 'book.savePercent' | t:{ percent: discountPercent(b) } }}
+              </span>
+            }
+          </div>
+
+          @if (i18n.pick(b.description, b.descriptionAr)) {
+            <p class="description">{{ i18n.pick(b.description, b.descriptionAr) }}</p>
+          }
+
+          <div class="purchase-row">
+            <app-quantity-selector
+              [value]="quantity()"
+              [min]="1"
+              [max]="Math.max(1, b.stockQuantity)"
+              [disabled]="b.stockQuantity <= 0"
+              (valueChange)="quantity.set($event)"
+            />
+            <button
+              type="button"
+              class="btn btn-primary btn-lg add-btn"
+              [disabled]="b.stockQuantity <= 0"
+              (click)="addToCart(b)"
+            >
+              {{ (b.stockQuantity > 0 ? 'book.addToCart' : 'book.outOfStock') | t }}
+            </button>
+          </div>
+          @if (cart.quantityOf(b.id) > 0) {
+            <p class="small text-primary mt-1">
+              {{ 'book.alreadyInCart' | t:{ count: cart.quantityOf(b.id) } }}
+              <a routerLink="/cart">{{ 'book.cartLink' | t }}</a>.
+            </p>
+          }
+
+          <hr class="divider" />
+
+          <dl class="meta-grid">
+            @if (b.isbn) {
+              <div><dt>{{ 'book.isbn' | t }}</dt><dd>{{ b.isbn }}</dd></div>
+            }
+            @if (b.publisher) {
+              <div><dt>{{ 'book.publisher' | t }}</dt><dd>{{ b.publisher }}</dd></div>
+            }
+            @if (b.publishedDate) {
+              <div><dt>{{ 'book.published' | t }}</dt><dd>{{ b.publishedDate | date:'mediumDate' }}</dd></div>
+            }
+            @if (b.pageCount) {
+              <div><dt>{{ 'book.pages' | t }}</dt><dd>{{ b.pageCount }}</dd></div>
+            }
+            @if (b.language) {
+              <div><dt>{{ 'book.language' | t }}</dt><dd>{{ b.language }}</dd></div>
+            }
+          </dl>
+        </div>
+      </div>
+
+      <!-- Reviews -->
+      <section class="reviews-section">
+        <div class="section-head">
+          <h2>{{ 'reviews.title' | t:{ count: reviews().length } }}</h2>
+        </div>
+
+        <div class="reviews-layout">
+          <div class="reviews-list">
+            @if (reviews().length === 0) {
+              <div class="card card-body text-muted">
+                {{ 'reviews.empty' | t }}
+              </div>
+            } @else {
+              @for (rev of reviews(); track rev.id) {
+                <article class="card card-body review-card">
+                  <div class="review-top">
+                    <div>
+                      <strong>{{ rev.userName }}</strong>
+                      <span class="text-muted small"> · {{ rev.createdAt | date:'mediumDate' }}</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <app-star-rating [rating]="rev.rating" size="sm" />
+                      @if (canDeleteReview(rev)) {
+                        <button
+                          type="button"
+                          class="btn btn-ghost btn-sm text-danger"
+                          (click)="deleteReview(b.id, rev)"
+                        >{{ 'admin.delete' | t }}</button>
+                      }
+                    </div>
+                  </div>
+                  @if (rev.comment) {
+                    <p class="review-comment">{{ rev.comment }}</p>
+                  }
+                </article>
+              }
+            }
+          </div>
+
+          @if (auth.isAdmin()) {
+            <aside class="review-form-col">
+              <div class="card card-body">
+                <h3>{{ 'reviews.writeTitle' | t }}</h3>
+                <form [formGroup]="reviewForm" (ngSubmit)="submitReview(b.id)" class="mt-2">
+                  <div class="form-group">
+                    <span class="form-label">{{ 'reviews.yourRating' | t }} <span class="req">*</span></span>
+                    <app-star-rating
+                      [rating]="reviewForm.controls.rating.value"
+                      [interactive]="true"
+                      size="lg"
+                      (ratingChange)="reviewForm.controls.rating.setValue($event)"
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="comment">{{ 'reviews.commentLabel' | t }}</label>
+                    <textarea
+                      id="comment"
+                      class="form-textarea"
+                      formControlName="comment"
+                      [placeholder]="'reviews.commentPlaceholder' | t"
+                      maxlength="1000"
+                    ></textarea>
+                  </div>
+                  <button
+                    type="submit"
+                    class="btn btn-primary btn-block"
+                    [disabled]="submittingReview() || reviewForm.invalid"
+                  >
+                    {{ (submittingReview() ? 'reviews.submitting' : 'reviews.submit') | t }}
+                  </button>
+                </form>
+              </div>
+            </aside>
+          }
+        </div>
+      </section>
+
+      @if (related().length > 0) {
+        <div class="gold-divider" aria-hidden="true"><span class="ornament">۞</span></div>
+        <section class="related-section">
+          <h2 class="mb-2">{{ 'book.relatedTitle' | t }}</h2>
+          <div class="book-grid">
+            @for (item of related(); track item.id) {
+              <app-book-card [book]="item" />
+            }
+          </div>
+        </section>
+      }
+    } @else {
+      <app-empty-state
+        icon="📖"
+        [title]="'book.notFoundTitle' | t"
+        [description]="'book.notFoundDesc' | t"
+        [actionLabel]="'nav.browseCatalog' | t"
+        actionLink="/books"
+      />
+    }
+  }
+</div>

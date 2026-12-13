@@ -1,0 +1,200 @@
+<div class="container page-section">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">{{ 'checkout.title' | t }}</h1>
+      <p class="page-subtitle">{{ 'checkout.subtitle' | t }}</p>
+    </div>
+    <a class="btn btn-outline btn-sm" routerLink="/cart">
+      {{ i18n.isRtl() ? '→' : '←' }} {{ 'checkout.backToCart' | t }}
+    </a>
+  </div>
+
+  @if (cart.isEmpty()) {
+    <app-empty-state
+      icon="🛒"
+      [title]="'cart.emptyTitle' | t"
+      [description]="'checkout.emptyDesc' | t"
+      [actionLabel]="'nav.browseCatalog' | t"
+      actionLink="/books"
+    />
+  } @else {
+    <form [formGroup]="form" (ngSubmit)="placeOrder()" class="checkout-layout">
+      <div class="checkout-forms">
+        <section class="card card-body">
+          <h2 class="section-title">{{ 'checkout.step1' | t }}</h2>
+
+          <div class="form-row mt-2">
+            <div class="form-group">
+              <label class="form-label" for="fullName">{{ 'checkout.fullName' | t }} <span class="req">*</span></label>
+              <input
+                id="fullName"
+                type="text"
+                class="form-control"
+                formControlName="fullName"
+                [class.is-invalid]="isInvalid('fullName')"
+              />
+              @if (isInvalid('fullName')) {
+                <span class="form-error">{{ 'checkout.fullNameRequired' | t }}</span>
+              }
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="phoneNumber">{{ 'checkout.phone' | t }} <span class="req">*</span></label>
+              <input
+                id="phoneNumber"
+                type="tel"
+                class="form-control"
+                formControlName="phoneNumber"
+                [class.is-invalid]="isInvalid('phoneNumber')"
+                [placeholder]="'checkout.phonePlaceholder' | t"
+              />
+              @if (isInvalid('phoneNumber')) {
+                <span class="form-error">{{ 'checkout.phoneRequired' | t }}</span>
+              }
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="customerEmail">{{ 'checkout.emailOptional' | t }}</label>
+            <input
+              id="customerEmail"
+              type="email"
+              class="form-control"
+              formControlName="customerEmail"
+              [class.is-invalid]="isInvalid('customerEmail')"
+              placeholder="name@example.com"
+            />
+            @if (isInvalid('customerEmail')) {
+              <span class="form-error">{{ 'checkout.emailInvalid' | t }}</span>
+            }
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="addressLine">{{ 'checkout.street' | t }} <span class="req">*</span></label>
+            <input
+              id="addressLine"
+              type="text"
+              class="form-control"
+              formControlName="addressLine"
+              [class.is-invalid]="isInvalid('addressLine')"
+              [placeholder]="'checkout.streetPlaceholder' | t"
+            />
+            @if (isInvalid('addressLine')) {
+              <span class="form-error">{{ 'checkout.streetRequired' | t }}</span>
+            }
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="city">{{ 'checkout.city' | t }} <span class="req">*</span></label>
+              <input
+                id="city"
+                type="text"
+                class="form-control"
+                formControlName="city"
+                [class.is-invalid]="isInvalid('city')"
+              />
+              @if (isInvalid('city')) {
+                <span class="form-error">{{ 'checkout.cityRequired' | t }}</span>
+              }
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="country">{{ 'checkout.country' | t }} <span class="req">*</span></label>
+              <input
+                id="country"
+                type="text"
+                class="form-control"
+                formControlName="country"
+                [class.is-invalid]="isInvalid('country')"
+              />
+              @if (isInvalid('country')) {
+                <span class="form-error">{{ 'checkout.countryRequired' | t }}</span>
+              }
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="postalCode">{{ 'checkout.postalCode' | t }}</label>
+            <input id="postalCode" type="text" class="form-control" formControlName="postalCode" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="notes">{{ 'checkout.notes' | t }}</label>
+            <textarea
+              id="notes"
+              class="form-textarea"
+              formControlName="notes"
+              [placeholder]="'checkout.notesPlaceholder' | t"
+            ></textarea>
+          </div>
+        </section>
+
+        <section class="card card-body mt-3">
+          <h2 class="section-title">{{ 'checkout.step2' | t }}</h2>
+
+          <div class="mt-2">
+            <div class="pay-card selected">
+              <span aria-hidden="true">💵</span>
+              <div>
+                <strong>{{ 'checkout.codTitle' | t }}</strong>
+                <p class="small text-muted">{{ 'checkout.codDesc' | t }}</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <aside class="card card-body summary-box">
+        <h2 class="section-title">{{ 'cart.orderSummary' | t }}</h2>
+
+        <div class="mini-items mt-2">
+          @for (item of cart.items(); track item.bookId) {
+            <div class="mini-item">
+              <img [src]="item.coverImageUrl | imageUrl" [alt]="i18n.pick(item.title, item.titleAr)" />
+              <div class="mini-info">
+                <div class="mini-title">{{ i18n.pick(item.title, item.titleAr) }}</div>
+                <div class="small text-muted">
+                  {{ 'checkout.qty' | t }} {{ item.quantity }} × {{ item.unitPrice | egp }}
+                </div>
+              </div>
+              <div class="fw-600">{{ item.unitPrice * item.quantity | egp }}</div>
+            </div>
+          }
+        </div>
+
+        <hr class="divider" />
+
+        <div class="summary-lines">
+          <div class="summary-row">
+            <span>{{ 'cart.subtotal' | t }}</span>
+            <span>{{ cart.subtotal() | egp }}</span>
+          </div>
+          <div class="summary-row">
+            <span>{{ 'cart.shipping' | t }}</span>
+            <span>
+              @if (cart.shipping() === 0) {
+                <strong class="text-success">{{ 'cart.free' | t }}</strong>
+              } @else {
+                {{ cart.shipping() | egp }}
+              }
+            </span>
+          </div>
+          <hr class="divider" />
+          <div class="summary-row total-row">
+            <span>{{ 'cart.total' | t }}</span>
+            <span>{{ cart.total() | egp }}</span>
+          </div>
+        </div>
+
+        <button
+          type="submit"
+          class="btn btn-primary btn-lg btn-block mt-3"
+          [disabled]="submitting()"
+        >
+          {{ (submitting() ? 'checkout.placingOrder' : 'checkout.placeOrder') | t }}
+        </button>
+      </aside>
+    </form>
+  }
+</div>

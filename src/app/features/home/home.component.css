@@ -1,0 +1,187 @@
+.hero {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      circle at 78% 20%,
+      rgb(13 10 3 / 16%),
+      transparent 46%),
+    radial-gradient(
+      circle at 15% 85%,
+      rgb(15 12 4 / 8%),
+      transparent 48%),
+    var(--bg);
+  border-bottom: 1px solid var(--border);
+  padding: 4rem 0 3.5rem;
+  color: var(--ink);
+}
+.hero-pattern {
+  position: absolute;
+  inset: 0;
+  opacity: 1;
+  pointer-events: none;
+}
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+@media (max-width: 960px) {
+  .hero { padding: 2.5rem 0; }
+  .hero-inner { grid-template-columns: 1fr; gap: 1.75rem; }
+  .hero-perks {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+}
+@media (max-width: 700px) {
+  .hero-perks { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .hero { padding: 2rem 0 1.75rem; }
+  .hero-bismillah { font-size: 1.15rem; }
+  .hero-copy p { font-size: 0.94rem; margin-bottom: 1.25rem; }
+  .hero-actions { flex-direction: column; }
+  .hero-actions .btn { width: 100%; }
+  .section-head { flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+  .section-head h2 { font-size: 1.3rem; }
+  .cat-chip { padding: 0.42rem 0.8rem; font-size: 0.82rem; }
+}
+.hero-bismillah {
+  font-family: 'Amiri', serif;
+  font-size: 1.5rem;
+  color: #f4d67c;
+  margin-bottom: 0.65rem;
+  letter-spacing: 0;
+  text-shadow: 0 2px 16px rgba(224, 184, 79, 0.42);
+}
+.hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #f8e4a8;
+  background: rgba(224, 184, 79, 0.14);
+  border: 1px solid rgba(224, 184, 79, 0.45);
+  padding: 0.32rem 0.9rem;
+  border-radius: var(--radius-full);
+  margin-bottom: 1rem;
+}
+:host-context([dir="rtl"]) .hero-kicker {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.84rem;
+}
+.hero-copy h1 {
+  font-size: clamp(1.95rem, 3.5vw, 2.85rem);
+  line-height: 1.18;
+  color: #ffffff;
+  margin-bottom: 1rem;
+}
+.hero-copy p {
+  font-size: 1.02rem;
+  color: #cfd9e8;
+  max-width: 560px;
+  margin-bottom: 1.65rem;
+  line-height: 1.7;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.hero-outline-btn {
+  background: rgba(224, 184, 79, 0.08);
+  color: #f8e4a8;
+  border: 1px solid rgba(224, 184, 79, 0.55);
+}
+.hero-outline-btn:hover {
+  background: rgba(224, 184, 79, 0.18);
+  border-color: #f4d67c;
+  color: #fff;
+}
+.hero-perks {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+.perk {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  background: rgba(14, 30, 54, 0.88);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 0.95rem 1.15rem;
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow-sm);
+}
+.perk-ico {
+  font-size: 1.45rem;
+  color: var(--primary);
+  flex-shrink: 0;
+}
+.perk strong { display: block; font-size: 0.94rem; color: var(--ink); }
+.perk span { font-size: 0.82rem; color: var(--ink-muted); }
+.home-section {
+  padding: 1.75rem 0 0.5rem;
+}
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.2rem;
+}
+.section-head h2 {
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+.view-all {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--primary);
+  white-space: nowrap;
+}
+.view-all:hover { color: var(--accent-hover); }
+.category-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+.cat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.5rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-full);
+  color: var(--ink);
+  font-size: 0.88rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+.cat-chip:hover {
+  border-color: var(--accent);
+  background: var(--primary-soft);
+  color: var(--primary);
+  text-decoration: none;
+}
+.chip-count {
+  font-size: 0.75rem;
+  color: var(--primary);
+  background: var(--accent-soft);
+  padding: 0.1rem 0.5rem;
+  border-radius: var(--radius-full);
+  font-weight: 600;
+}

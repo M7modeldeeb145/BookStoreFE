@@ -1,0 +1,166 @@
+<div class="store-shell">
+  <header class="site-header">
+    <div class="header-gold-bar"></div>
+    <div class="container header-inner">
+      <a class="brand" routerLink="/" (click)="closeMenus()">
+        <span class="brand-mark" aria-hidden="true">۞</span>
+        <span class="brand-text">{{ 'brand.name' | t }}</span>
+      </a>
+
+      <form class="header-search" (ngSubmit)="onSearch()">
+        <input
+          type="search"
+          name="search"
+          [(ngModel)]="searchQuery"
+          [placeholder]="'nav.searchPlaceholder' | t"
+          [attr.aria-label]="'nav.searchAria' | t"
+        />
+        <button type="submit" [attr.aria-label]="'nav.search' | t">{{ 'nav.search' | t }}</button>
+      </form>
+
+      <nav class="desktop-nav" aria-label="Primary">
+        <a routerLink="/books" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: false }">
+          {{ 'nav.catalog' | t }}
+        </a>
+        <a routerLink="/categories" routerLinkActive="active">{{ 'nav.categories' | t }}</a>
+
+        <button
+          type="button"
+          class="lang-btn"
+          (click)="i18n.toggleLang()"
+          [attr.aria-label]="'nav.switchLangAria' | t"
+        >
+          <span class="lang-globe" aria-hidden="true">🌐</span>
+          <span>{{ 'nav.switchLang' | t }}</span>
+        </button>
+
+        <a class="cart-link" routerLink="/cart" routerLinkActive="active" [attr.aria-label]="'nav.shoppingCart' | t">
+          <span class="cart-icon" aria-hidden="true">🛒</span>
+          <span>{{ 'nav.cart' | t }}</span>
+          @if (cart.count() > 0) {
+            <span class="cart-badge">{{ cart.count() }}</span>
+          }
+        </a>
+
+        @if (auth.isLoggedIn()) {
+          <div class="user-menu">
+            <button
+              type="button"
+              class="user-trigger"
+              (click)="toggleUserMenu()"
+              [attr.aria-expanded]="userMenuOpen()"
+            >
+              <span class="avatar">{{ userInitial }}</span>
+              <span class="user-name">{{ auth.currentUser()?.fullName }}</span>
+              <span class="caret">▾</span>
+            </button>
+            @if (userMenuOpen()) {
+              <div class="user-dropdown card" (click)="userMenuOpen.set(false)">
+                @if (auth.isAdmin()) {
+                  <a routerLink="/admin" class="admin-link">{{ 'nav.adminPanel' | t }}</a>
+                  <hr class="divider" />
+                }
+                <button type="button" class="logout-btn" (click)="logout()">{{ 'nav.signOut' | t }}</button>
+              </div>
+            }
+          </div>
+        }
+      </nav>
+
+      <div class="mobile-actions">
+        <button
+          type="button"
+          class="lang-btn lang-btn-sm"
+          (click)="i18n.toggleLang()"
+          [attr.aria-label]="'nav.switchLangAria' | t"
+        >
+          {{ 'nav.switchLang' | t }}
+        </button>
+        <a class="cart-link" routerLink="/cart" [attr.aria-label]="'nav.shoppingCart' | t">
+          <span aria-hidden="true">🛒</span>
+          @if (cart.count() > 0) {
+            <span class="cart-badge">{{ cart.count() }}</span>
+          }
+        </a>
+        <button
+          type="button"
+          class="menu-toggle"
+          (click)="mobileOpen.set(!mobileOpen())"
+          [attr.aria-expanded]="mobileOpen()"
+          [attr.aria-label]="'nav.toggleMenu' | t"
+        >
+          {{ mobileOpen() ? '✕' : '☰' }}
+        </button>
+      </div>
+    </div>
+
+    @if (mobileOpen()) {
+      <div class="mobile-drawer">
+        <div class="container">
+          <form class="mobile-search" (ngSubmit)="onSearch()">
+            <input
+              type="search"
+              name="mobileSearch"
+              [(ngModel)]="searchQuery"
+              [placeholder]="'nav.searchPlaceholder' | t"
+            />
+            <button type="submit" class="btn btn-primary btn-sm">{{ 'nav.go' | t }}</button>
+          </form>
+          <nav class="mobile-links" (click)="mobileOpen.set(false)">
+            <a routerLink="/">{{ 'nav.home' | t }}</a>
+            <a routerLink="/books">{{ 'nav.browseCatalog' | t }}</a>
+            <a routerLink="/categories">{{ 'nav.categories' | t }}</a>
+            <a routerLink="/cart">{{ 'nav.cartCount' | t:{ count: cart.count() } }}</a>
+            @if (auth.isLoggedIn()) {
+              <hr class="divider" />
+              @if (auth.isAdmin()) {
+                <a routerLink="/admin" class="admin-link">{{ 'nav.adminPanel' | t }}</a>
+              }
+              <button type="button" class="logout-btn" (click)="logout()">{{ 'nav.signOut' | t }}</button>
+            }
+          </nav>
+        </div>
+      </div>
+    }
+  </header>
+
+  <main class="store-main" (click)="userMenuOpen.set(false)">
+    <router-outlet />
+  </main>
+
+  <footer class="site-footer islamic-pattern">
+    <div class="footer-gold-line"></div>
+    <div class="container footer-grid">
+      <div>
+        <a class="brand footer-brand" routerLink="/">
+          <span class="brand-mark" aria-hidden="true">۞</span>
+          <span class="brand-text">{{ 'brand.name' | t }}</span>
+        </a>
+        <p class="footer-copy">{{ 'brand.tagline' | t }}</p>
+      </div>
+      <div>
+        <h4>{{ 'nav.shop' | t }}</h4>
+        <ul>
+          <li><a routerLink="/books">{{ 'nav.allEditions' | t }}</a></li>
+          <li><a routerLink="/books" [queryParams]="{ sortBy: 'bestselling' }">{{ 'nav.bestsellers' | t }}</a></li>
+          <li><a routerLink="/books" [queryParams]="{ sortBy: 'newest' }">{{ 'nav.newArrivals' | t }}</a></li>
+          <li><a routerLink="/categories">{{ 'nav.categories' | t }}</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>{{ 'nav.account' | t }}</h4>
+        <ul>
+          <li><a routerLink="/cart">{{ 'nav.shoppingCart' | t }}</a></li>
+          <li><a routerLink="/checkout">{{ 'checkout.title' | t }}</a></li>
+          <li><a routerLink="/admin">{{ 'nav.adminPanel' | t }}</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container flex justify-between items-center flex-wrap gap-2">
+        <span>{{ 'brand.copyright' | t:{ year: year } }}</span>
+        <span>{{ 'brand.footerNote' | t }}</span>
+      </div>
+    </div>
+  </footer>
+</div>

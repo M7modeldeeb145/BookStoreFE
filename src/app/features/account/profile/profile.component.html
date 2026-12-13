@@ -1,0 +1,51 @@
+<div class="container page-section">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">{{ 'account.profileTitle' | t }}</h1>
+      <p class="page-subtitle">{{ 'account.profileSubtitle' | t }}</p>
+    </div>
+    <a class="btn btn-outline btn-sm" routerLink="/account/orders">{{ 'nav.myOrders' | t }}</a>
+  </div>
+
+  <div class="profile-card card card-body">
+    @if (auth.currentUser(); as user) {
+      <div class="account-meta">
+        <span class="badge badge-primary">{{ i18n.role(user.role) }}</span>
+        <span class="small text-muted">
+          {{ 'account.memberSince' | t }} {{ user.createdAt | date:'mediumDate' }}
+        </span>
+      </div>
+    }
+
+    <form [formGroup]="form" (ngSubmit)="save()" class="mt-3">
+      <div class="form-group">
+        <label class="form-label" for="email">{{ 'auth.email' | t }}</label>
+        <input id="email" type="email" class="form-control" [value]="auth.currentUser()?.email ?? ''" disabled />
+        <span class="form-hint">{{ 'account.emailImmutable' | t }}</span>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="fullName">{{ 'checkout.fullName' | t }} <span class="req">*</span></label>
+        <input
+          id="fullName"
+          type="text"
+          class="form-control"
+          formControlName="fullName"
+          [class.is-invalid]="form.controls.fullName.invalid && form.controls.fullName.touched"
+        />
+        @if (form.controls.fullName.invalid && form.controls.fullName.touched) {
+          <span class="form-error">{{ 'checkout.fullNameRequired' | t }}</span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="phoneNumber">{{ 'checkout.phone' | t }}</label>
+        <input id="phoneNumber" type="tel" class="form-control" formControlName="phoneNumber" />
+      </div>
+
+      <button type="submit" class="btn btn-primary" [disabled]="saving() || form.invalid">
+        {{ (saving() ? 'account.saving' : 'account.saveChanges') | t }}
+      </button>
+    </form>
+  </div>
+</div>

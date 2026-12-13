@@ -1,0 +1,6 @@
+<div class="loader-wrap" [class.compact]="compact" role="status" aria-live="polite">
+  <div class="spinner" [style.width.px]="size" [style.height.px]="size"></div>
+  @if (displayMessage) {
+    <p class="loader-msg">{{ displayMessage }}</p>
+  }
+</div>

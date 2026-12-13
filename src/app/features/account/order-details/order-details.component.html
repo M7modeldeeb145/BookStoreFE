@@ -1,0 +1,123 @@
+<div class="container page-section">
+  <nav class="breadcrumb">
+    <a routerLink="/account/orders">{{ 'nav.myOrders' | t }}</a>
+    <span>/</span>
+    <span>{{ order()?.orderNumber ?? ('account.details' | t) }}</span>
+  </nav>
+
+  @if (loading()) {
+    <app-loader [message]="'account.loadingOrder' | t" />
+  } @else {
+    @if (order(); as o) {
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">{{ 'account.orderHeading' | t:{ orderNumber: o.orderNumber } }}</h1>
+          <p class="page-subtitle">
+            {{ 'account.placedOn' | t:{ date: (o.createdAt | date:'medium') ?? '' } }}
+          </p>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <span [class]="o.status | statusBadgeClass">{{ i18n.orderStatus(o.status) }}</span>
+          @if (o.status === 'Pending') {
+            <button
+              type="button"
+              class="btn btn-danger-outline btn-sm"
+              [disabled]="cancelling()"
+              (click)="cancelOrder(o)"
+            >
+              {{ (cancelling() ? 'account.cancelling' : 'account.cancelOrder') | t }}
+            </button>
+          }
+        </div>
+      </div>
+
+      @if (o.status !== 'Cancelled') {
+        <div class="card card-body mb-3">
+          <div class="timeline">
+            @for (step of steps; track step; let i = $index) {
+              <div class="step" [class.reached]="i <= stepIndex(o.status)" [class.current]="step === o.status">
+                <div class="dot">{{ i <= stepIndex(o.status) ? '✓' : i + 1 }}</div>
+                <span>{{ i18n.orderStatus(step) }}</span>
+              </div>
+            }
+          </div>
+        </div>
+      }
+
+      <div class="detail-layout">
+        <div class="card">
+          <div class="card-header">
+            <h3>{{ 'account.itemsCount' | t:{ count: o.itemCount } }}</h3>
+          </div>
+          <div class="items-wrap">
+            @for (item of o.items; track item.id) {
+              <div class="order-item">
+                <a class="thumb" [routerLink]="['/books', item.bookId]">
+                  <img [src]="item.coverImageUrl | imageUrl" [alt]="i18n.pick(item.bookTitle, item.bookTitleAr)" />
+                </a>
+                <div class="item-meta">
+                  <a class="fw-600" [routerLink]="['/books', item.bookId]">
+                    {{ i18n.pick(item.bookTitle, item.bookTitleAr) }}
+                  </a>
+                  <div class="small text-muted">
+                    {{ item.unitPrice | egp }} × {{ item.quantity }}
+                  </div>
+                </div>
+                <div class="fw-600">{{ item.lineTotal | egp }}</div>
+              </div>
+            }
+          </div>
+        </div>
+
+        <div class="side-col">
+          <div class="card card-body">
+            <h3>{{ 'account.summary' | t }}</h3>
+            <div class="summary-rows mt-2">
+              <div><span>{{ 'cart.subtotal' | t }}</span><span>{{ o.subtotal | egp }}</span></div>
+              <div>
+                <span>{{ 'cart.shipping' | t }}</span>
+                <span>{{ o.shippingFee === 0 ? ('cart.free' | t) : (o.shippingFee | egp) }}</span>
+              </div>
+              <hr class="divider" />
+              <div class="grand"><span>{{ 'cart.total' | t }}</span><span>{{ o.total | egp }}</span></div>
+            </div>
+            <hr class="divider" />
+            <div class="small">
+              <div><strong>{{ 'orderSuccess.paymentLabel' | t }}</strong> {{ i18n.paymentMethod(o.paymentMethod) }}</div>
+              <div class="mt-1">
+                <strong>{{ 'account.paymentStatus' | t }}</strong>
+                <span [class]="o.paymentStatus | statusBadgeClass" class="pay-badge">
+                  {{ i18n.paymentStatus(o.paymentStatus) }}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card card-body mt-3">
+            <h3>{{ 'account.shippingAddress' | t }}</h3>
+            <p class="small text-muted mt-2">
+              <strong style="color: var(--ink)">{{ o.shippingAddress.fullName }}</strong><br />
+              {{ o.shippingAddress.phoneNumber }}<br />
+              {{ o.shippingAddress.addressLine }}<br />
+              {{ o.shippingAddress.city }}, {{ o.shippingAddress.country }}
+              @if (o.shippingAddress.postalCode) {
+                <span> {{ o.shippingAddress.postalCode }}</span>
+              }
+            </p>
+            @if (o.notes) {
+              <hr class="divider" />
+              <p class="small"><strong>{{ 'account.notes' | t }}</strong> {{ o.notes }}</p>
+            }
+          </div>
+        </div>
+      </div>
+    } @else {
+      <app-empty-state
+        icon="📦"
+        [title]="'orderSuccess.notFoundTitle' | t"
+        [actionLabel]="'account.backToOrders' | t"
+        actionLink="/account/orders"
+      />
+    }
+  }
+</div>

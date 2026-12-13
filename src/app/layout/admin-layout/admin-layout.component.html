@@ -1,0 +1,80 @@
+<div class="admin-shell">
+  <header class="topbar">
+    <div class="topbar-gold-bar"></div>
+    <div class="topbar-inner">
+      <a class="brand" routerLink="/admin" (click)="menuOpen.set(false)">
+        <span class="brand-mark" aria-hidden="true">۞</span>
+        <span>{{ 'brand.admin' | t }}</span>
+      </a>
+
+      <nav class="top-nav" aria-label="Admin navigation">
+        <a routerLink="/admin" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+          <span class="nav-ico">📊</span> {{ 'admin.dashboard' | t }}
+        </a>
+        <a routerLink="/admin/books" routerLinkActive="active">
+          <span class="nav-ico">📖</span> {{ 'admin.books' | t }}
+        </a>
+        <a routerLink="/admin/categories" routerLinkActive="active">
+          <span class="nav-ico">🏷️</span> {{ 'admin.categories' | t }}
+        </a>
+        <a routerLink="/admin/orders" routerLinkActive="active">
+          <span class="nav-ico">📦</span> {{ 'admin.orders' | t }}
+        </a>
+        <a routerLink="/admin/customers" routerLinkActive="active">
+          <span class="nav-ico">👥</span> {{ 'admin.customers' | t }}
+        </a>
+      </nav>
+
+      <div class="topbar-right">
+        <a class="back-link desktop-only" routerLink="/">
+          {{ i18n.isRtl() ? '→' : '←' }} {{ 'admin.backToStore' | t }}
+        </a>
+        <button
+          type="button"
+          class="lang-btn"
+          (click)="i18n.toggleLang()"
+          [attr.aria-label]="'nav.switchLangAria' | t"
+        >
+          🌐 {{ 'nav.switchLang' | t }}
+        </button>
+        <button type="button" class="btn btn-outline btn-sm desktop-only" (click)="auth.logout(true)">
+          {{ 'nav.signOut' | t }}
+        </button>
+        <button
+          type="button"
+          class="menu-toggle"
+          (click)="menuOpen.set(!menuOpen())"
+          [attr.aria-expanded]="menuOpen()"
+          [attr.aria-label]="'admin.toggleNav' | t"
+        >
+          {{ menuOpen() ? '✕' : '☰' }}
+        </button>
+      </div>
+    </div>
+
+    @if (menuOpen()) {
+      <div class="mobile-nav-drawer">
+        <nav class="mobile-nav-links" (click)="menuOpen.set(false)">
+          <a routerLink="/admin" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+            📊 {{ 'admin.dashboard' | t }}
+          </a>
+          <a routerLink="/admin/books" routerLinkActive="active">📖 {{ 'admin.books' | t }}</a>
+          <a routerLink="/admin/categories" routerLinkActive="active">🏷️ {{ 'admin.categories' | t }}</a>
+          <a routerLink="/admin/orders" routerLinkActive="active">📦 {{ 'admin.orders' | t }}</a>
+          <a routerLink="/admin/customers" routerLinkActive="active">👥 {{ 'admin.customers' | t }}</a>
+          <hr class="divider" />
+          <a class="back-link" routerLink="/">
+            {{ i18n.isRtl() ? '→' : '←' }} {{ 'admin.backToStore' | t }}
+          </a>
+          <button type="button" class="btn btn-danger-outline btn-sm mt-1" (click)="auth.logout(true)">
+            {{ 'nav.signOut' | t }}
+          </button>
+        </nav>
+      </div>
+    }
+  </header>
+
+  <main class="admin-main">
+    <router-outlet />
+  </main>
+</div>

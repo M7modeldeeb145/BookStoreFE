@@ -1,0 +1,148 @@
+<div class="page-header">
+  <div>
+    <h1 class="page-title">{{ 'admin.dashboard' | t }}</h1>
+    <p class="page-subtitle">{{ 'admin.dashboardSubtitle' | t }}</p>
+  </div>
+  <a class="btn btn-primary btn-sm" routerLink="/admin/books/new">{{ 'admin.addBook' | t }}</a>
+</div>
+
+@if (loading()) {
+  <app-loader [message]="'admin.loadingDashboard' | t" />
+} @else {
+  @if (data(); as d) {
+    <div class="stats-grid">
+      <div class="stat-card card">
+        <span class="stat-label">{{ 'admin.totalRevenue' | t }}</span>
+        <strong class="stat-value">{{ d.totalRevenue | egp }}</strong>
+      </div>
+      <div class="stat-card card">
+        <span class="stat-label">{{ 'admin.totalOrders' | t }}</span>
+        <strong class="stat-value">{{ d.totalOrders }}</strong>
+      </div>
+      <div class="stat-card card">
+        <span class="stat-label">{{ 'admin.pendingOrders' | t }}</span>
+        <strong class="stat-value accent">{{ d.pendingOrders }}</strong>
+      </div>
+      <div class="stat-card card">
+        <span class="stat-label">{{ 'admin.totalCustomers' | t }}</span>
+        <strong class="stat-value">{{ d.totalCustomers }}</strong>
+      </div>
+      <div class="stat-card card">
+        <span class="stat-label">{{ 'admin.catalogBooks' | t }}</span>
+        <strong class="stat-value">{{ d.totalBooks }}</strong>
+      </div>
+    </div>
+
+    <div class="dash-grid mt-3">
+      <!-- Recent Orders -->
+      <section class="card">
+        <div class="card-header">
+          <h3>{{ 'admin.recentOrders' | t }}</h3>
+          <a class="small fw-600" routerLink="/admin/orders">
+            {{ 'home.viewAll' | t }} {{ i18n.isRtl() ? '←' : '→' }}
+          </a>
+        </div>
+        @if (d.recentOrders.length === 0) {
+          <p class="card-body text-muted small">{{ 'admin.noOrdersYet' | t }}</p>
+        } @else {
+          <div class="table-wrap">
+            <table class="table table-compact">
+              <thead>
+                <tr>
+                  <th>{{ 'account.orderNumber' | t }}</th>
+                  <th>{{ 'admin.customer' | t }}</th>
+                  <th>{{ 'account.status' | t }}</th>
+                  <th class="text-right">{{ 'account.total' | t }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (o of d.recentOrders; track o.id) {
+                  <tr>
+                    <td>
+                      <a class="fw-600" [routerLink]="['/admin/orders', o.id]">{{ o.orderNumber }}</a>
+                      <div class="small text-muted">{{ o.createdAt | date:'shortDate' }}</div>
+                    </td>
+                    <td>{{ o.customerName }}</td>
+                    <td><span [class]="o.status | statusBadgeClass">{{ i18n.orderStatus(o.status) }}</span></td>
+                    <td class="text-right fw-600">{{ o.total | egp }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      </section>
+
+      <!-- Low Stock -->
+      <section class="card">
+        <div class="card-header">
+          <h3>{{ 'admin.lowStockAlerts' | t }}</h3>
+          <a class="small fw-600" routerLink="/admin/books">
+            {{ 'admin.manageBooks' | t }} {{ i18n.isRtl() ? '←' : '→' }}
+          </a>
+        </div>
+        @if (d.lowStockBooks.length === 0) {
+          <p class="card-body text-muted small">{{ 'admin.healthyStock' | t }}</p>
+        } @else {
+          <div class="list-rows">
+            @for (b of d.lowStockBooks; track b.id) {
+              <div class="list-row">
+                <img class="mini-thumb" [src]="b.coverImageUrl | imageUrl" [alt]="i18n.pick(b.title, b.titleAr)" />
+                <div class="list-info">
+                  <div class="fw-600">{{ i18n.pick(b.title, b.titleAr) }}</div>
+                  <div class="small text-muted">{{ i18n.pick(b.author, b.authorAr) }}</div>
+                </div>
+                <div class="list-actions">
+                  <span class="badge" [class.badge-danger]="b.stockQuantity === 0" [class.badge-warning]="b.stockQuantity > 0">
+                    {{ 'admin.left' | t:{ count: b.stockQuantity } }}
+                  </span>
+                  <a class="btn btn-outline btn-sm" [routerLink]="['/admin/books', b.id, 'edit']">
+                    {{ 'admin.restock' | t }}
+                  </a>
+                </div>
+              </div>
+            }
+          </div>
+        }
+      </section>
+    </div>
+
+    <!-- Top Selling Books -->
+    <section class="card mt-3">
+      <div class="card-header">
+        <h3>{{ 'admin.topSelling' | t }}</h3>
+      </div>
+      @if (d.topSellingBooks.length === 0) {
+        <p class="card-body text-muted small">{{ 'admin.noSalesYet' | t }}</p>
+      } @else {
+        <div class="table-wrap">
+          <table class="table table-compact">
+            <thead>
+              <tr>
+                <th>{{ 'admin.book' | t }}</th>
+                <th class="text-right">{{ 'admin.qtySold' | t }}</th>
+                <th class="text-right">{{ 'admin.revenue' | t }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (t of d.topSellingBooks; track t.bookId) {
+                <tr>
+                  <td>
+                    <div class="flex items-center gap-2">
+                      <img class="mini-thumb" [src]="t.coverImageUrl | imageUrl" [alt]="i18n.pick(t.title, t.titleAr)" />
+                      <a class="fw-600" [routerLink]="['/admin/books', t.bookId, 'edit']">
+                        {{ i18n.pick(t.title, t.titleAr) }}
+                      </a>
+                    </div>
+                  </td>
+                  <td class="text-right">{{ t.quantitySold }}</td>
+                  <td class="text-right fw-600">{{ t.revenue | egp }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </section>
+  }
+}

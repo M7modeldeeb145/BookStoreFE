@@ -1,0 +1,116 @@
+<div class="container page-section">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">{{ 'cart.title' | t }}</h1>
+      <p class="page-subtitle">
+        {{ 'cart.itemsInBag' | t:{
+          count: cart.count(),
+          unit: i18n.t(cart.count() === 1 ? 'cart.itemOne' : 'cart.itemMany')
+        } }}
+      </p>
+    </div>
+    @if (!cart.isEmpty()) {
+      <button type="button" class="btn btn-outline btn-sm" (click)="clearCart()">
+        {{ 'cart.clear' | t }}
+      </button>
+    }
+  </div>
+
+  @if (cart.isEmpty()) {
+    <app-empty-state
+      icon="🛒"
+      [title]="'cart.emptyTitle' | t"
+      [description]="'cart.emptyDesc' | t"
+      [actionLabel]="'nav.browseCatalog' | t"
+      actionLink="/books"
+    />
+  } @else {
+    <div class="cart-layout">
+      <div class="cart-items card">
+        @for (item of cart.items(); track item.bookId) {
+          <div class="cart-row">
+            <a class="item-cover" [routerLink]="['/books', item.bookId]">
+              <img [src]="item.coverImageUrl | imageUrl" [alt]="i18n.pick(item.title, item.titleAr)" />
+            </a>
+
+            <div class="item-info">
+              <a class="item-title" [routerLink]="['/books', item.bookId]">
+                {{ i18n.pick(item.title, item.titleAr) }}
+              </a>
+              <p class="text-muted small">{{ i18n.pick(item.author, item.authorAr) }}</p>
+              <p class="unit-price">{{ item.unitPrice | egp }} {{ 'cart.each' | t }}</p>
+              @if (item.stockQuantity <= 5) {
+                <span class="badge badge-warning mt-1">
+                  {{ 'cart.onlyAvailable' | t:{ count: item.stockQuantity } }}
+                </span>
+              }
+            </div>
+
+            <div class="item-controls">
+              <app-quantity-selector
+                size="sm"
+                [value]="item.quantity"
+                [min]="1"
+                [max]="item.stockQuantity"
+                (valueChange)="cart.updateQuantity(item.bookId, $event)"
+              />
+              <div class="line-total">{{ item.unitPrice * item.quantity | egp }}</div>
+              <button
+                type="button"
+                class="btn btn-ghost btn-sm text-danger"
+                (click)="cart.remove(item.bookId)"
+              >{{ 'cart.remove' | t }}</button>
+            </div>
+          </div>
+        }
+      </div>
+
+      <aside class="summary-card card card-body">
+        <h3>{{ 'cart.orderSummary' | t }}</h3>
+
+        @if (cart.freeShippingRemaining() > 0) {
+          <div class="shipping-note alert alert-info mt-2">
+            {{ 'cart.freeShippingAdd' | t }}
+            <strong>{{ cart.freeShippingRemaining() | egp }}</strong>
+            {{ 'cart.freeShippingMore' | t }}
+          </div>
+        } @else {
+          <div class="shipping-note alert alert-success mt-2">
+            {{ 'cart.freeShippingUnlocked' | t }}
+            <strong>{{ 'cart.freeShippingLabel' | t }}</strong>
+            {{ 'cart.freeShippingOrders' | t:{ threshold: (freeThreshold | egp) } }}
+          </div>
+        }
+
+        <div class="summary-lines">
+          <div class="summary-row">
+            <span>{{ 'cart.subtotalItems' | t:{ count: cart.count() } }}</span>
+            <span>{{ cart.subtotal() | egp }}</span>
+          </div>
+          <div class="summary-row">
+            <span>{{ 'cart.shipping' | t }}</span>
+            <span>
+              @if (cart.shipping() === 0) {
+                <strong class="text-success">{{ 'cart.free' | t }}</strong>
+              } @else {
+                {{ cart.shipping() | egp }}
+              }
+            </span>
+          </div>
+          <hr class="divider" />
+          <div class="summary-row total-row">
+            <span>{{ 'cart.total' | t }}</span>
+            <span>{{ cart.total() | egp }}</span>
+          </div>
+        </div>
+
+        <a class="btn btn-primary btn-lg btn-block mt-3" routerLink="/checkout">
+          {{ 'cart.proceedCheckout' | t }}
+        </a>
+        <a class="btn btn-ghost btn-block mt-1" routerLink="/books">
+          {{ 'cart.continueShopping' | t }}
+        </a>
+      </aside>
+    </div>
+  }
+</div>
