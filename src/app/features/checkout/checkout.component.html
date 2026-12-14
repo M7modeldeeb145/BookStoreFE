@@ -41,15 +41,21 @@
             <div class="form-group">
               <label class="form-label" for="phoneNumber">{{ 'checkout.phone' | t }} <span class="req">*</span></label>
               <input
+                #phoneInput
                 id="phoneNumber"
                 type="tel"
+                dir="ltr"
                 class="form-control"
                 formControlName="phoneNumber"
                 [class.is-invalid]="isInvalid('phoneNumber')"
                 [placeholder]="'checkout.phonePlaceholder' | t"
               />
               @if (isInvalid('phoneNumber')) {
-                <span class="form-error">{{ 'checkout.phoneRequired' | t }}</span>
+                <span class="form-error">
+                  {{ (form.controls.phoneNumber.errors?.['egyptianPhone'] ? 'checkout.phoneInvalidEg' : 'checkout.phoneRequired') | t }}
+                </span>
+              } @else {
+                <span class="form-hint">💬 {{ 'checkout.phoneWhatsappHint' | t }}</span>
               }
             </div>
           </div>

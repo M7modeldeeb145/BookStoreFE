@@ -1,6 +1,6 @@
 import { EgpPipe } from '../../shared/pipes/egp.pipe';
-import { Component, OnInit, inject, signal } from '@angular/core';
-import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Component, ElementRef, OnInit, ViewChild, inject, signal } from '@angular/core';
+import { AbstractControl, FormBuilder, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { CreateOrderDto } from '../../core/models/order.model';
 import { AuthService } from '../../core/services/auth.service';
@@ -12,6 +12,15 @@ import { EmptyStateComponent } from '../../shared/components/empty-state/empty-s
 import { ImageUrlPipe } from '../../shared/pipes/image-url.pipe';
 import { TranslatePipe } from '../../shared/pipes/translate.pipe';
 
+/** Validates Egyptian mobile numbers (010/011/012/015 + 8 digits, with optional +20/0020/20 prefix). */
+function egyptianPhoneValidator(control: AbstractControl): ValidationErrors | null {
+  const raw = String(control.value ?? '').trim();
+  if (!raw) return null; // handled by Validators.required
+  const cleaned = raw.replace(/[\s\-()]/g, '');
+  const valid = /^(?:\+?20|0020)?0?1[0125]\d{8}$/.test(cleaned);
+  return valid ? null : { egyptianPhone: true };
+}
+
 @Component({
   selector: 'app-checkout',
   standalone: true,
@@ -20,6 +29,8 @@ import { TranslatePipe } from '../../shared/pipes/translate.pipe';
   styleUrl: './checkout.component.css'
 })
 export class CheckoutComponent implements OnInit {
+  @ViewChild('phoneInput') phoneInput?: ElementRef<HTMLInputElement>;
+
   readonly cart = inject(CartService);
   readonly i18n = inject(I18nService);
   private readonly auth = inject(AuthService);
@@ -32,7 +43,7 @@ export class CheckoutComponent implements OnInit {
 
   readonly form = this.fb.nonNullable.group({
     fullName: ['', [Validators.required, Validators.maxLength(120)]],
-    phoneNumber: ['', [Validators.required, Validators.maxLength(40)]],
+    phoneNumber: ['', [Validators.required, egyptianPhoneValidator, Validators.maxLength(40)]],
     customerEmail: ['', [Validators.email, Validators.maxLength(256)]],
     addressLine: ['', [Validators.required, Validators.maxLength(250)]],
     city: ['', [Validators.required, Validators.maxLength(100)]],
@@ -57,20 +68,42 @@ export class CheckoutComponent implements OnInit {
     return c.invalid && (c.touched || c.dirty);
   }
 
-  placeOrder(): void {
+  async placeOrder(): Promise<void> {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;
     }
     if (this.cart.isEmpty()) return;
 
-    this.submitting.set(true);
     const v = this.form.getRawValue();
+    const phone = v.phoneNumber.trim();
+    const totalNum = this.cart.total().toLocaleString('en-US', {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
+    const formattedTotal = this.i18n.lang() === 'ar' ? `${totalNum} ج.م` : `${totalNum} EGP`;
+
+    const confirmed = await this.notify.confirm({
+      title: this.i18n.t('checkout.confirmWhatsappTitle'),
+      text: this.i18n.t('checkout.confirmWhatsappText', { phone, total: formattedTotal }),
+      confirmText: this.i18n.t('checkout.confirmAndOrder'),
+      cancelText: this.i18n.t('checkout.editNumber')
+    });
+
+    if (!confirmed) {
+      setTimeout(() => {
+        this.phoneInput?.nativeElement.focus();
+        this.phoneInput?.nativeElement.select();
+      });
+      return;
+    }
+
+    this.submitting.set(true);
     const payload: CreateOrderDto = {
       items: this.cart.items().map(i => ({ bookId: i.bookId, quantity: i.quantity })),
       shippingAddress: {
         fullName: v.fullName.trim(),
-        phoneNumber: v.phoneNumber.trim(),
+        phoneNumber: phone,
         addressLine: v.addressLine.trim(),
         city: v.city.trim(),
         country: v.country.trim(),

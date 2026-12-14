@@ -167,41 +167,63 @@
             }
           </div>
 
-          @if (auth.isAdmin()) {
-            <aside class="review-form-col">
-              <div class="card card-body">
-                <h3>{{ 'reviews.writeTitle' | t }}</h3>
-                <form [formGroup]="reviewForm" (ngSubmit)="submitReview(b.id)" class="mt-2">
+          <aside class="review-form-col">
+            <div class="card card-body">
+              <h3>{{ 'reviews.writeTitle' | t }}</h3>
+              <form [formGroup]="reviewForm" (ngSubmit)="submitReview(b.id)" class="mt-2">
+                @if (!auth.isLoggedIn()) {
                   <div class="form-group">
-                    <span class="form-label">{{ 'reviews.yourRating' | t }} <span class="req">*</span></span>
-                    <app-star-rating
-                      [rating]="reviewForm.controls.rating.value"
-                      [interactive]="true"
-                      size="lg"
-                      (ratingChange)="reviewForm.controls.rating.setValue($event)"
+                    <label class="form-label" for="reviewerName">{{ 'reviews.yourName' | t }} <span class="req">*</span></label>
+                    <input
+                      id="reviewerName"
+                      type="text"
+                      class="form-control"
+                      formControlName="reviewerName"
+                      [placeholder]="'reviews.yourNamePlaceholder' | t"
                     />
                   </div>
                   <div class="form-group">
-                    <label class="form-label" for="comment">{{ 'reviews.commentLabel' | t }}</label>
-                    <textarea
-                      id="comment"
-                      class="form-textarea"
-                      formControlName="comment"
-                      [placeholder]="'reviews.commentPlaceholder' | t"
-                      maxlength="1000"
-                    ></textarea>
+                    <label class="form-label" for="reviewerPhone">{{ 'reviews.orderPhone' | t }} <span class="req">*</span></label>
+                    <input
+                      id="reviewerPhone"
+                      type="tel"
+                      dir="ltr"
+                      class="form-control"
+                      formControlName="reviewerPhone"
+                      [placeholder]="'checkout.phonePlaceholder' | t"
+                    />
+                    <span class="form-hint">{{ 'reviews.orderPhoneHint' | t }}</span>
                   </div>
-                  <button
-                    type="submit"
-                    class="btn btn-primary btn-block"
-                    [disabled]="submittingReview() || reviewForm.invalid"
-                  >
-                    {{ (submittingReview() ? 'reviews.submitting' : 'reviews.submit') | t }}
-                  </button>
-                </form>
-              </div>
-            </aside>
-          }
+                }
+                <div class="form-group">
+                  <span class="form-label">{{ 'reviews.yourRating' | t }} <span class="req">*</span></span>
+                  <app-star-rating
+                    [rating]="reviewForm.controls.rating.value"
+                    [interactive]="true"
+                    size="lg"
+                    (ratingChange)="reviewForm.controls.rating.setValue($event)"
+                  />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="comment">{{ 'reviews.commentLabel' | t }}</label>
+                  <textarea
+                    id="comment"
+                    class="form-textarea"
+                    formControlName="comment"
+                    [placeholder]="'reviews.commentPlaceholder' | t"
+                    maxlength="1000"
+                  ></textarea>
+                </div>
+                <button
+                  type="submit"
+                  class="btn btn-primary btn-block"
+                  [disabled]="submittingReview() || reviewForm.invalid"
+                >
+                  {{ (submittingReview() ? 'reviews.submitting' : 'reviews.submit') | t }}
+                </button>
+              </form>
+            </div>
+          </aside>
         </div>
       </section>
 

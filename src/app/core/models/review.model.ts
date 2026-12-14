@@ -1,7 +1,7 @@
 export interface ReviewDto {
   id: number;
   bookId: number;
-  userId: number;
+  userId?: number | null;
   userName: string;
   rating: number;
   comment?: string;
@@ -11,4 +11,6 @@ export interface ReviewDto {
 export interface CreateReviewDto {
   rating: number;
   comment?: string;
+  reviewerName?: string;
+  reviewerPhone?: string;
 }

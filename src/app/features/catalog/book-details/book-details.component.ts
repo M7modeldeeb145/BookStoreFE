@@ -71,6 +71,8 @@ export class BookDetailsComponent implements OnInit {
   });
 
   readonly reviewForm = this.fb.nonNullable.group({
+    reviewerName: ['', [Validators.maxLength(150)]],
+    reviewerPhone: ['', [Validators.maxLength(30)]],
     rating: [5, [Validators.required, Validators.min(1), Validators.max(5)]],
     comment: ['']
   });
@@ -134,19 +136,37 @@ export class BookDetailsComponent implements OnInit {
   }
 
   submitReview(bookId: number): void {
+    const { reviewerName, reviewerPhone, rating, comment } = this.reviewForm.getRawValue();
+    if (!this.auth.isLoggedIn()) {
+      if (!reviewerName.trim()) {
+        this.notify.warning(this.i18n.t('reviews.nameRequired'));
+        return;
+      }
+      if (!reviewerPhone.trim()) {
+        this.notify.warning(this.i18n.t('reviews.phoneRequired'));
+        return;
+      }
+    }
     if (this.reviewForm.invalid) return;
+
     this.submittingReview.set(true);
-    const { rating, comment } = this.reviewForm.getRawValue();
-    this.reviewService.create(bookId, { rating, comment: comment.trim() || undefined }).subscribe({
-      next: created => {
-        this.reviews.update(list => [created, ...list]);
-        this.reviewForm.reset({ rating: 5, comment: '' });
-        this.submittingReview.set(false);
-        this.notify.success(this.i18n.t('reviews.thanks'));
-        this.refreshBook(bookId);
-      },
-      error: () => this.submittingReview.set(false)
-    });
+    this.reviewService
+      .create(bookId, {
+        rating,
+        comment: comment.trim() || undefined,
+        reviewerName: this.auth.isLoggedIn() ? undefined : reviewerName.trim(),
+        reviewerPhone: this.auth.isLoggedIn() ? undefined : reviewerPhone.trim()
+      })
+      .subscribe({
+        next: created => {
+          this.reviews.update(list => [created, ...list]);
+          this.reviewForm.reset({ reviewerName: '', reviewerPhone: '', rating: 5, comment: '' });
+          this.submittingReview.set(false);
+          this.notify.success(this.i18n.t('reviews.thanks'));
+          this.refreshBook(bookId);
+        },
+        error: () => this.submittingReview.set(false)
+      });
   }
 
   async deleteReview(bookId: number, review: ReviewDto): Promise<void> {
