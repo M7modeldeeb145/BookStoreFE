@@ -7,6 +7,7 @@ import { ORDER_STATUSES, OrderDto, OrderStatus } from '../../../core/models/orde
 import { I18nService } from '../../../core/services/i18n.service';
 import { NotificationService } from '../../../core/services/notification.service';
 import { OrderService } from '../../../core/services/order.service';
+import { buildOrderWhatsAppUrl } from '../../../core/utils/whatsapp.utils';
 import { EmptyStateComponent } from '../../../shared/components/empty-state/empty-state.component';
 import { LoaderComponent } from '../../../shared/components/loader/loader.component';
 import { ImageUrlPipe } from '../../../shared/pipes/image-url.pipe';
@@ -56,6 +57,10 @@ export class AdminOrderDetailsComponent implements OnInit {
       },
       error: () => this.loading.set(false)
     });
+  }
+
+  whatsappUrl(order: OrderDto): string {
+    return buildOrderWhatsAppUrl(order, this.i18n.lang(), order.shippingAddress.phoneNumber, false);
   }
 
   async updateStatus(order: OrderDto): Promise<void> {

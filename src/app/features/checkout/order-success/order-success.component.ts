@@ -5,7 +5,9 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { OrderDto } from '../../../core/models/order.model';
 import { AuthService } from '../../../core/services/auth.service';
 import { I18nService } from '../../../core/services/i18n.service';
+import { environment } from '../../../../environments/environment';
 import { OrderService } from '../../../core/services/order.service';
+import { buildOrderWhatsAppUrl } from '../../../core/utils/whatsapp.utils';
 import { EmptyStateComponent } from '../../../shared/components/empty-state/empty-state.component';
 import { LoaderComponent } from '../../../shared/components/loader/loader.component';
 import { StatusBadgeClassPipe } from '../../../shared/pipes/status-badge.pipe';
@@ -52,5 +54,9 @@ export class OrderSuccessComponent implements OnInit {
       },
       error: () => this.loading.set(false)
     });
+  }
+
+  storeWhatsAppUrl(order: OrderDto): string {
+    return buildOrderWhatsAppUrl(order, this.i18n.lang(), environment.storeWhatsAppNumber, true);
   }
 }

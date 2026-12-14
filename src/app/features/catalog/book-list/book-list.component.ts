@@ -38,6 +38,7 @@ export class BookListComponent implements OnInit {
   readonly page = signal(1);
   readonly categories = signal<CategoryDto[]>([]);
   readonly filtersOpen = signal(false);
+  readonly viewMode = signal<'grid' | 'list'>(this.loadViewMode());
 
   search = '';
   categoryId: number | null = null;
@@ -46,6 +47,25 @@ export class BookListComponent implements OnInit {
   inStock = false;
   featured = false;
   sortBy: BookSortBy = 'newest';
+
+  setViewMode(mode: 'grid' | 'list'): void {
+    this.viewMode.set(mode);
+    try {
+      localStorage.setItem('bookstore_catalog_view', mode);
+    } catch {
+      // Ignore storage errors
+    }
+  }
+
+  private loadViewMode(): 'grid' | 'list' {
+    try {
+      const saved = localStorage.getItem('bookstore_catalog_view');
+      if (saved === 'list' || saved === 'grid') return saved;
+    } catch {
+      // Ignore storage errors
+    }
+    return 'grid';
+  }
 
   get hasActiveFilters(): boolean {
     return !!(

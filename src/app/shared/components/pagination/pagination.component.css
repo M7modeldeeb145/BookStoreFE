@@ -34,7 +34,7 @@
 .page-btn.active {
   background: var(--primary);
   border-color: var(--primary);
-  color: #071222;
+  color: var(--on-primary);
   font-weight: 700;
 }
 .page-btn:disabled {

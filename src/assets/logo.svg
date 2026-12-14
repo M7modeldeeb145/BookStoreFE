@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="دار غنيم للمصاحف">
+  <defs>
+    <radialGradient id="sapphire" cx="50%" cy="35%" r="68%">
+      <stop offset="0%" stop-color="#152e54"/>
+      <stop offset="100%" stop-color="#071222"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fae6a2"/>
+      <stop offset="48%" stop-color="#e0b84f"/>
+      <stop offset="100%" stop-color="#b28222"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Midnight Sapphire Base -->
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#sapphire)" stroke="url(#gold)" stroke-width="3.2"/>
+
+  <!-- 8-Point Islamic Star (Rub el Hizb) Frame -->
+  <g transform="translate(64 64)" fill="none" stroke="url(#gold)">
+    <rect x="-38" y="-38" width="76" height="76" rx="4" stroke-width="2" stroke-opacity="0.72"/>
+    <rect x="-38" y="-38" width="76" height="76" rx="4" transform="rotate(45)" stroke-width="2" stroke-opacity="0.72"/>
+  </g>
+
+  <!-- Crescent & Star Accent Above Mushaf -->
+  <path d="M68.5 23.5a8.5 8.5 0 1 0 0 15.2 6.8 6.8 0 1 1 0-15.2z" fill="url(#gold)"/>
+  <circle cx="71.5" cy="31" r="2.1" fill="#fae6a2"/>
+
+  <!-- Open Mushaf (Quran) Pages -->
+  <path d="M64 49 C55 44, 42 44, 33 48 L33 78 C42 74, 55 75, 64 81 C73 75, 86 74, 95 78 L95 48 C86 44, 73 44, 64 49 Z"
+        fill="#0b1c36" stroke="url(#gold)" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Center Spine -->
+  <line x1="64" y1="49" x2="64" y2="81" stroke="url(#gold)" stroke-width="2.4"/>
+  <!-- Page Calligraphy Lines -->
+  <g stroke="url(#gold)" stroke-width="1.8" stroke-linecap="round" stroke-opacity="0.82">
+    <path d="M40 56 Q49 54 57 57"/>
+    <path d="M40 63 Q49 61 57 64"/>
+    <path d="M40 70 Q49 68 57 71"/>
+    <path d="M71 57 Q79 54 88 56"/>
+    <path d="M71 64 Q79 61 88 63"/>
+    <path d="M71 71 Q79 68 88 70"/>
+  </g>
+
+  <!-- Rehal (Islamic Wooden Book Stand) -->
+  <path d="M46 95 L64 82 L82 95" fill="none" stroke="url(#gold)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M52 84 L64 92 L76 84" fill="none" stroke="url(#gold)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.85"/>
+</svg>

@@ -28,7 +28,7 @@
 .step.reached .dot {
   border-color: var(--primary);
   background: var(--primary);
-  color: #071222;
+  color: var(--on-primary);
 }
 .detail-layout {
   display: grid;

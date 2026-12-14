@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { CustomerContactDto } from '../../../core/models/dashboard.model';
 import { AdminService } from '../../../core/services/admin.service';
 import { I18nService } from '../../../core/services/i18n.service';
+import { buildWhatsAppChatUrl } from '../../../core/utils/whatsapp.utils';
 import { EmptyStateComponent } from '../../../shared/components/empty-state/empty-state.component';
 import { LoaderComponent } from '../../../shared/components/loader/loader.component';
 import { PaginationComponent } from '../../../shared/components/pagination/pagination.component';
@@ -46,6 +47,14 @@ export class AdminCustomersComponent implements OnInit {
         },
         error: () => this.loading.set(false)
       });
+  }
+
+  whatsappChatUrl(phoneNumber: string, fullName: string): string {
+    const greeting =
+      this.i18n.lang() === 'ar'
+        ? `السلام عليكم أ/ ${fullName} — دار غنيم للمصاحف ۞`
+        : `Assalamu Alaikum ${fullName} — Ghonim Mushaf House ۞`;
+    return buildWhatsAppChatUrl(phoneNumber, greeting);
   }
 
   reset(): void {

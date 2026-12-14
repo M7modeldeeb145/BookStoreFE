@@ -36,6 +36,8 @@ export const AR_TRANSLATIONS: Record<string, string> = {
   'nav.toggleMenu': 'فتح القائمة',
   'nav.switchLang': 'EN',
   'nav.switchLangAria': 'التبديل إلى اللغة الإنجليزية',
+  'nav.switchToLight': 'التبديل إلى الوضع النهاري',
+  'nav.switchToDark': 'التبديل إلى الوضع الليلي',
 
   // Home Hero & Sections
   'home.bismillah': 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
@@ -70,6 +72,8 @@ export const AR_TRANSLATIONS: Record<string, string> = {
   'catalog.unitMany': 'إصدارات',
   'catalog.filters': 'تصفية',
   'catalog.hideFilters': 'إخفاء التصفية',
+  'catalog.gridView': 'عرض شبكي',
+  'catalog.listView': 'عرض قائمة',
   'catalog.resetAll': 'إعادة ضبط',
   'catalog.searchLabel': 'بحث',
   'catalog.searchPlaceholder': 'العنوان، الخط، الجزء، ISBN...',
@@ -418,6 +422,9 @@ export const AR_TRANSLATIONS: Record<string, string> = {
   'admin.customerAndShipping': 'العميل والشحن',
   'admin.cancelOrderAdminText': 'سيؤدي الإلغاء إلى إعادة الكميات المطلوبة إلى المخزون.',
   'admin.statusUpdated': 'تم تحديث حالة الطلب إلى {{status}}.',
+  'whatsapp.sendToClient': 'إرسال للعميل عبر واتساب',
+  'whatsapp.confirmWithStore': 'تأكيد الطلب عبر واتساب',
+  'whatsapp.chat': 'واتساب',
 
   // Admin Customers
   'admin.customersSubtitle': '{{count}} جهة اتصال للعملاء محفوظة من الطلبات',

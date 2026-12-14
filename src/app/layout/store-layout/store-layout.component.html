@@ -3,7 +3,7 @@
     <div class="header-gold-bar"></div>
     <div class="container header-inner">
       <a class="brand" routerLink="/" (click)="closeMenus()">
-        <span class="brand-mark" aria-hidden="true">۞</span>
+        <img class="brand-logo" src="assets/logo.svg" [alt]="'brand.name' | t" width="36" height="36" />
         <span class="brand-text">{{ 'brand.name' | t }}</span>
       </a>
 
@@ -23,6 +23,16 @@
           {{ 'nav.catalog' | t }}
         </a>
         <a routerLink="/categories" routerLinkActive="active">{{ 'nav.categories' | t }}</a>
+
+        <button
+          type="button"
+          class="lang-btn"
+          (click)="theme.toggle()"
+          [title]="(theme.isLight() ? 'nav.switchToDark' : 'nav.switchToLight') | t"
+          [attr.aria-label]="(theme.isLight() ? 'nav.switchToDark' : 'nav.switchToLight') | t"
+        >
+          <span aria-hidden="true">{{ theme.isLight() ? '🌙' : '☀️' }}</span>
+        </button>
 
         <button
           type="button"
@@ -68,6 +78,14 @@
       </nav>
 
       <div class="mobile-actions">
+        <button
+          type="button"
+          class="lang-btn lang-btn-sm"
+          (click)="theme.toggle()"
+          [attr.aria-label]="(theme.isLight() ? 'nav.switchToDark' : 'nav.switchToLight') | t"
+        >
+          {{ theme.isLight() ? '🌙' : '☀️' }}
+        </button>
         <button
           type="button"
           class="lang-btn lang-btn-sm"
@@ -133,7 +151,7 @@
     <div class="container footer-grid">
       <div>
         <a class="brand footer-brand" routerLink="/">
-          <span class="brand-mark" aria-hidden="true">۞</span>
+          <img class="brand-logo" src="assets/logo.svg" [alt]="'brand.name' | t" width="36" height="36" />
           <span class="brand-text">{{ 'brand.name' | t }}</span>
         </a>
         <p class="footer-copy">{{ 'brand.tagline' | t }}</p>

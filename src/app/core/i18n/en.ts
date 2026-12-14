@@ -36,6 +36,8 @@ export const EN_TRANSLATIONS: Record<string, string> = {
   'nav.toggleMenu': 'Toggle menu',
   'nav.switchLang': 'العربية',
   'nav.switchLangAria': 'Switch language to Arabic',
+  'nav.switchToLight': 'Switch to light mode',
+  'nav.switchToDark': 'Switch to dark mode',
 
   // Home Hero & Sections
   'home.bismillah': 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
@@ -70,6 +72,8 @@ export const EN_TRANSLATIONS: Record<string, string> = {
   'catalog.unitMany': 'editions',
   'catalog.filters': 'Filters',
   'catalog.hideFilters': 'Hide filters',
+  'catalog.gridView': 'Grid view',
+  'catalog.listView': 'List view',
   'catalog.resetAll': 'Reset all',
   'catalog.searchLabel': 'Search',
   'catalog.searchPlaceholder': 'Title, script, Juz, ISBN...',
@@ -418,6 +422,9 @@ export const EN_TRANSLATIONS: Record<string, string> = {
   'admin.customerAndShipping': 'Customer & Shipping',
   'admin.cancelOrderAdminText': 'Cancelling will restore ordered items back to stock.',
   'admin.statusUpdated': 'Order status updated to {{status}}.',
+  'whatsapp.sendToClient': 'Send via WhatsApp',
+  'whatsapp.confirmWithStore': 'Confirm via WhatsApp',
+  'whatsapp.chat': 'WhatsApp',
 
   // Admin Customers
   'admin.customersSubtitle': '{{count}} customer contact(s) saved from orders',

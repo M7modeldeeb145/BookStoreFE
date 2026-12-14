@@ -17,6 +17,42 @@
       <button type="button" class="btn btn-outline btn-sm filter-toggle" (click)="filtersOpen.set(!filtersOpen())">
         {{ (filtersOpen() ? 'catalog.hideFilters' : 'catalog.filters') | t }}
       </button>
+      <div class="view-toggle" role="group" [attr.aria-label]="'catalog.gridView' | t">
+        <button
+          type="button"
+          class="view-btn"
+          [class.active]="viewMode() === 'grid'"
+          (click)="setViewMode('grid')"
+          [title]="'catalog.gridView' | t"
+          [attr.aria-label]="'catalog.gridView' | t"
+          [attr.aria-pressed]="viewMode() === 'grid'"
+        >
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <rect x="1" y="1" width="6" height="6" rx="1"/>
+            <rect x="9" y="1" width="6" height="6" rx="1"/>
+            <rect x="1" y="9" width="6" height="6" rx="1"/>
+            <rect x="9" y="9" width="6" height="6" rx="1"/>
+          </svg>
+        </button>
+        <button
+          type="button"
+          class="view-btn"
+          [class.active]="viewMode() === 'list'"
+          (click)="setViewMode('list')"
+          [title]="'catalog.listView' | t"
+          [attr.aria-label]="'catalog.listView' | t"
+          [attr.aria-pressed]="viewMode() === 'list'"
+        >
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <rect x="1" y="2" width="3" height="3" rx="0.6"/>
+            <rect x="6" y="2.5" width="9" height="2" rx="0.6"/>
+            <rect x="1" y="6.5" width="3" height="3" rx="0.6"/>
+            <rect x="6" y="7" width="9" height="2" rx="0.6"/>
+            <rect x="1" y="11" width="3" height="3" rx="0.6"/>
+            <rect x="6" y="11.5" width="9" height="2" rx="0.6"/>
+          </svg>
+        </button>
+      </div>
       <select
         class="form-select sort-select"
         [ngModel]="sortBy"
@@ -125,9 +161,9 @@
           }
         </app-empty-state>
       } @else {
-        <div class="catalog-grid">
+        <div class="catalog-grid" [class.list-mode]="viewMode() === 'list'">
           @for (book of books(); track book.id) {
-            <app-book-card [book]="book" />
+            <app-book-card [book]="book" [layout]="viewMode()" />
           }
         </div>
 

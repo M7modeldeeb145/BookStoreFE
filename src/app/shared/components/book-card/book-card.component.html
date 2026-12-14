@@ -1,4 +1,8 @@
-<article class="book-card card" [class.out-of-stock]="book.stockQuantity <= 0">
+<article
+  class="book-card card"
+  [class.out-of-stock]="book.stockQuantity <= 0"
+  [class.list-layout]="layout === 'list'"
+>
   <a class="cover-link" [routerLink]="['/books', book.id]">
     <div class="cover-wrap">
       <img

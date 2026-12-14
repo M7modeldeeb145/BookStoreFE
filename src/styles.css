@@ -2,12 +2,19 @@
   /* Color Palette — Ghonim Mushaf House (Andalusian Midnight Sapphire & Warm Gold) */
   --bg: #071222;
   --surface: #0e1e36;
+  --surface-glass: rgba(14, 30, 54, 0.88);
   --surface-alt: #132847;
   --surface-hover: #1a355c;
+  --header-bg: rgba(7, 18, 34, 0.94);
+  --input-bg: #0a172b;
+  --outline-bg: rgba(19, 40, 71, 0.65);
 
   --primary: #e0b84f;
   --primary-hover: #cfa135;
   --primary-soft: rgba(224, 184, 79, 0.15);
+  --on-primary: #071222;
+  --gold: #e0b84f;
+  --gold-bright: #f4d67c;
   --accent: #2dd4bf;
   --accent-hover: #14b8a6;
   --accent-soft: rgba(45, 212, 191, 0.15);
@@ -47,6 +54,66 @@
   --container: 1240px;
   --header-h: 70px;
   color-scheme: dark;
+}
+
+/* Light Mode — Andalusian Alabaster Parchment, Royal Sapphire & Antique Gold */
+[data-theme="light"] {
+  --bg: #f6f3ec;
+  --surface: #ffffff;
+  --surface-glass: rgba(255, 255, 255, 0.92);
+  --surface-alt: #ece6d8;
+  --surface-hover: #e3dac7;
+  --header-bg: rgba(246, 243, 236, 0.94);
+  --input-bg: #ffffff;
+  --outline-bg: #ffffff;
+
+  --primary: #0f294d;
+  --primary-hover: #0a1c36;
+  --primary-soft: rgba(15, 41, 77, 0.1);
+  --on-primary: #fdfaf2;
+  --gold: #b88920;
+  --gold-bright: #996f14;
+  --accent: #b88920;
+  --accent-hover: #996f14;
+  --accent-soft: rgba(184, 137, 32, 0.14);
+
+  --slate-dark: #0f294d;
+  --slate-mid: #ece6d8;
+
+  --ink: #101d30;
+  --ink-secondary: #374863;
+  --ink-muted: #62738c;
+
+  --border: rgba(184, 137, 32, 0.28);
+  --border-strong: rgba(15, 41, 77, 0.28);
+
+  --success: #047857;
+  --success-bg: #d1fae5;
+  --warning: #b45309;
+  --warning-bg: #fef3c7;
+  --danger: #be123c;
+  --danger-bg: #ffe4e6;
+  --info: #0369a1;
+  --info-bg: #e0f2fe;
+
+  --shadow-xs: 0 1px 3px rgba(15, 41, 77, 0.06);
+  --shadow-sm: 0 3px 10px rgba(15, 41, 77, 0.08);
+  --shadow-md: 0 10px 26px rgba(15, 41, 77, 0.12), 0 0 0 1px rgba(184, 137, 32, 0.2);
+  --shadow-lg: 0 18px 40px rgba(15, 41, 77, 0.15);
+
+  color-scheme: light;
+}
+
+[data-theme="light"] body {
+  background-image:
+    radial-gradient(circle at 18% 0%, rgba(184, 137, 32, 0.12), transparent 42%),
+    radial-gradient(circle at 85% 12%, rgba(15, 41, 77, 0.06), transparent 44%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='76' height='76' viewBox='0 0 76 76'%3E%3Cg fill='none' stroke='%23b88920' stroke-opacity='0.11' stroke-width='1'%3E%3Cpath d='M38 6 L47 29 L70 38 L47 47 L38 70 L29 47 L6 38 L29 29 Z'/%3E%3Crect x='22' y='22' width='32' height='32' transform='rotate(45 38 38)'/%3E%3Crect x='22' y='22' width='32' height='32'/%3E%3Ccircle cx='38' cy='38' r='4.5'/%3E%3Cpath d='M0 0 L14 14 M76 0 L62 14 M0 76 L14 62 M76 76 L62 62'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: auto, auto, 76px 76px;
+}
+
+[data-theme="light"] .islamic-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='68' height='68' viewBox='0 0 68 68'%3E%3Cg fill='none' stroke='%23b88920' stroke-opacity='0.13' stroke-width='1'%3E%3Cpath d='M34 4 L43 25 L64 34 L43 43 L34 64 L25 43 L4 34 L25 25 Z'/%3E%3Crect x='19' y='19' width='30' height='30' transform='rotate(45 34 34)'/%3E%3Crect x='19' y='19' width='30' height='30'/%3E%3Ccircle cx='34' cy='34' r='4'/%3E%3Cpath d='M0 0 L13 13 M68 0 L55 13 M0 68 L13 55 M68 68 L55 55'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 [dir="rtl"] {
@@ -115,7 +182,8 @@ h1, h2, h3, .font-serif {
 [dir="rtl"] h3,
 [dir="rtl"] .font-serif {
   letter-spacing: 0;
-  line-height: 1.35;
+  line-height: 1.5;
+  padding-top: 0.12em;
 }
 
 h4, h5, h6 {
@@ -193,7 +261,7 @@ p {
 
 /* Cards & Panels */
 .card {
-  background: rgba(14, 30, 54, 0.88);
+  background: var(--surface-glass);
   backdrop-filter: blur(10px);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
@@ -256,7 +324,7 @@ p {
 
 .btn-primary {
   background: linear-gradient(135deg, #f2d27a 0%, #d4a438 100%);
-  color: #071222;
+  color: var(--on-primary);
   font-weight: 600;
   box-shadow: 0 4px 16px rgba(224, 184, 79, 0.28);
 }
@@ -265,6 +333,17 @@ p {
   background: linear-gradient(135deg, #f8de92 0%, #e0b247 100%);
   transform: translateY(-1px);
   box-shadow: 0 6px 22px rgba(224, 184, 79, 0.4);
+}
+
+[data-theme="light"] .btn-primary {
+  background: linear-gradient(135deg, #163a6b 0%, #0d2444 100%);
+  color: #fdfaf2;
+  box-shadow: 0 4px 14px rgba(15, 41, 77, 0.24);
+}
+
+[data-theme="light"] .btn-primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #1d4985 0%, #122e56 100%);
+  box-shadow: 0 6px 20px rgba(15, 41, 77, 0.34);
 }
 
 .btn-accent {
@@ -279,8 +358,14 @@ p {
   transform: translateY(-1px);
 }
 
+[data-theme="light"] .btn-accent {
+  background: linear-gradient(135deg, #cfa135 0%, #a87b16 100%);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(184, 137, 32, 0.3);
+}
+
 .btn-outline {
-  background: rgba(19, 40, 71, 0.65);
+  background: var(--outline-bg);
   color: var(--ink);
   border-color: var(--border-strong);
 }
@@ -320,6 +405,19 @@ p {
   background: var(--danger-bg);
 }
 
+.btn-whatsapp {
+  background: #25d366;
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 3px 12px rgba(37, 211, 102, 0.28);
+}
+
+.btn-whatsapp:hover:not(:disabled) {
+  background: #1da851;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
 /* Forms */
 .form-group {
   display: flex;
@@ -346,7 +444,7 @@ p {
   font-family: var(--font-sans);
   font-size: 0.92rem;
   color: var(--ink);
-  background: #0a172b;
+  background: var(--input-bg);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-md);
   outline: none;
@@ -532,13 +630,7 @@ p {
 @media (max-width: 720px) {
   .book-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.85rem;
-  }
-}
-
-@media (max-width: 360px) {
-  .book-grid {
-    grid-template-columns: 1fr;
+    gap: 0.75rem;
   }
 }
 
@@ -549,7 +641,7 @@ p {
   }
 
   .page-section {
-    padding: 1.5rem 0;
+    padding: 1.75rem 0 1.5rem;
   }
 
   .page-header {
@@ -679,16 +771,16 @@ p {
 .swal2-popup {
   font-family: var(--font-sans) !important;
   border-radius: var(--radius-lg) !important;
-  background: #0e1e36 !important;
-  color: #f7f3e8 !important;
-  border: 1px solid rgba(224, 184, 79, 0.35) !important;
+  background: var(--surface) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--border-strong) !important;
 }
 
 .swal2-title {
   font-family: var(--font-serif) !important;
-  color: #f7f3e8 !important;
+  color: var(--ink) !important;
 }
 
 .swal2-html-container {
-  color: #cfd9e8 !important;
+  color: var(--ink-secondary) !important;
 }

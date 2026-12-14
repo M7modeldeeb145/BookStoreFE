@@ -29,6 +29,14 @@
         </div>
 
         <div class="flex items-center gap-2 flex-wrap">
+          <a
+            class="btn btn-whatsapp btn-sm"
+            [href]="whatsappUrl(o)"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            💬 {{ 'whatsapp.sendToClient' | t }}
+          </a>
           <select class="form-select status-select" [(ngModel)]="selectedStatus" name="status">
             @for (s of statuses; track s) {
               <option [value]="s">{{ i18n.orderStatus(s) }}</option>
@@ -115,6 +123,14 @@
             <hr class="divider" />
             <p class="small"><strong>{{ 'account.notes' | t }}</strong> {{ o.notes }}</p>
           }
+          <a
+            class="btn btn-whatsapp btn-sm btn-block mt-3"
+            [href]="whatsappUrl(o)"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            💬 {{ 'whatsapp.sendToClient' | t }}
+          </a>
         </div>
       </div>
     </div>

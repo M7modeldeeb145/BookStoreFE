@@ -44,7 +44,17 @@
           <tr>
             <td class="fw-600">{{ c.fullName }}</td>
             <td>
-              <a [href]="'tel:' + c.phoneNumber">{{ c.phoneNumber }}</a>
+              <div class="flex items-center gap-2 flex-wrap">
+                <a [href]="'tel:' + c.phoneNumber">{{ c.phoneNumber }}</a>
+                <a
+                  class="btn btn-whatsapp btn-sm"
+                  [href]="whatsappChatUrl(c.phoneNumber, c.fullName)"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  💬 {{ 'whatsapp.chat' | t }}
+                </a>
+              </div>
             </td>
             <td class="text-muted">{{ c.email || '—' }}</td>
             <td>

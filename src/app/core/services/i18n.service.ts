@@ -23,7 +23,6 @@ export class I18nService {
       if (typeof document !== 'undefined') {
         document.documentElement.lang = current;
         document.documentElement.dir = rtl ? 'rtl' : 'ltr';
-        document.title = DICTIONARIES[current]['brand.title'] ?? 'Ghonim Mushaf House';
       }
       try {
         localStorage.setItem(LANG_KEY, current);

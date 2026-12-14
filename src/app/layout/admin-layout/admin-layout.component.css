@@ -8,10 +8,10 @@
   position: sticky;
   top: 0;
   z-index: 30;
-  background: rgba(7, 18, 34, 0.95);
+  background: var(--header-bg);
   backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--shadow-sm);
 }
 
 .topbar-gold-bar {
@@ -46,9 +46,12 @@
   text-decoration: none;
 }
 
-.brand-mark {
-  font-size: 1.3rem;
-  color: var(--primary);
+.brand-logo {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  flex-shrink: 0;
+  display: block;
 }
 
 .top-nav {

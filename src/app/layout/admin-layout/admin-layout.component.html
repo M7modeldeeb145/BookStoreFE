@@ -3,7 +3,7 @@
     <div class="topbar-gold-bar"></div>
     <div class="topbar-inner">
       <a class="brand" routerLink="/admin" (click)="menuOpen.set(false)">
-        <span class="brand-mark" aria-hidden="true">۞</span>
+        <img class="brand-logo" src="assets/logo.svg" [alt]="'brand.admin' | t" width="32" height="32" />
         <span>{{ 'brand.admin' | t }}</span>
       </a>
 
@@ -29,6 +29,15 @@
         <a class="back-link desktop-only" routerLink="/">
           {{ i18n.isRtl() ? '→' : '←' }} {{ 'admin.backToStore' | t }}
         </a>
+        <button
+          type="button"
+          class="lang-btn"
+          (click)="theme.toggle()"
+          [title]="(theme.isLight() ? 'nav.switchToDark' : 'nav.switchToLight') | t"
+          [attr.aria-label]="(theme.isLight() ? 'nav.switchToDark' : 'nav.switchToLight') | t"
+        >
+          {{ theme.isLight() ? '🌙' : '☀️' }}
+        </button>
         <button
           type="button"
           class="lang-btn"

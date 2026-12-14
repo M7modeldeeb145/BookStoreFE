@@ -22,6 +22,7 @@ export class BookCardComponent {
   readonly i18n = inject(I18nService);
 
   @Input({ required: true }) book!: BookDto;
+  @Input() layout: 'grid' | 'list' = 'grid';
 
   get displayTitle(): string {
     return this.i18n.pick(this.book.title, this.book.titleAr);
