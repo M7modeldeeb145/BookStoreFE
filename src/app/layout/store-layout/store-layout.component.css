@@ -78,6 +78,7 @@
   font-family: var(--font-sans);
   cursor: pointer;
 }
+
 .header-search button:hover { background: var(--primary-hover); }
 .desktop-nav {
   margin-inline-start: auto;
