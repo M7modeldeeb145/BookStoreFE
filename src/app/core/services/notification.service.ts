@@ -11,13 +11,14 @@ export class NotificationService {
       toast: true,
       position: this.i18n.isRtl() ? 'top-start' : 'top-end',
       showConfirmButton: false,
-      timer: 3000,
+      showCloseButton: true,
+      timer: 2800,
       timerProgressBar: true,
       icon,
       title,
       didOpen: toast => {
-        toast.addEventListener('mouseenter', Swal.stopTimer);
-        toast.addEventListener('mouseleave', Swal.resumeTimer);
+        toast.style.cursor = 'pointer';
+        toast.addEventListener('click', () => Swal.close());
       }
     });
   }
