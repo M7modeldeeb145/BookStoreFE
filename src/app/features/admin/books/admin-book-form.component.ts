@@ -180,6 +180,7 @@ export class AdminBookFormComponent implements OnInit {
   save(): void {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
+      this.notify.warning(this.i18n.t('common.missingRequiredFields'));
       return;
     }
     const v = this.form.getRawValue();

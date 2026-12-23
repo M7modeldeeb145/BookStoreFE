@@ -178,13 +178,7 @@
           </div>
           <div class="summary-row">
             <span>{{ 'cart.shipping' | t }}</span>
-            <span>
-              @if (cart.shipping() === 0) {
-                <strong class="text-success">{{ 'cart.free' | t }}</strong>
-              } @else {
-                {{ cart.shipping() | egp }}
-              }
-            </span>
+            <span>{{ cart.shipping() | egp }}</span>
           </div>
           <hr class="divider" />
           <div class="summary-row total-row">

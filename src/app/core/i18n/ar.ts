@@ -1,13 +1,13 @@
 export const AR_TRANSLATIONS: Record<string, string> = {
   // Brand & Meta
-  'brand.name': 'دار غنيم للمصاحف',
-  'brand.short': 'دار غنيم',
-  'brand.admin': 'إدارة دار غنيم',
-  'brand.title': 'دار غنيم للمصاحف — المصاحف الشريفة وأجزاء القرآن الكريم',
+  'brand.name': 'مكتبة الراقي',
+  'brand.short': 'مكتبة الراقي',
+  'brand.admin': 'إدارة مكتبة الراقي',
+  'brand.title': 'مكتبة الراقي — المصاحف الشريفة والكتب المتنوعة',
   'brand.tagline':
-    'مصاحف شريفة موثّقة، ومصاحف التجويد، وأجزاء القرآن الكريم المفردة بعناية فائقة وورق فاخر. شحن مجاني للطلبات فوق 500 ج.م.',
-  'brand.copyright': '© {{year}} دار غنيم للمصاحف. جميع الحقوق محفوظة.',
-  'brand.footerNote': 'الأسعار بالجنيه المصري (ج.م) · شحن مجاني للطلبات بقيمة 500 ج.م فأكثر',
+    'مصاحف شريفة موثّقة، ومصاحف التجويد، وأجزاء القرآن الكريم المفردة، بالإضافة إلى تشكيلة متنوعة من الكتب في مختلف المجالات بعناية فائقة وطباعة فاخرة.',
+  'brand.copyright': '© {{year}} مكتبة الراقي. جميع الحقوق محفوظة.',
+  'brand.footerNote': 'الأسعار بالجنيه المصري (ج.م)',
 
   // Navigation & Header
   'nav.home': 'الرئيسية',
@@ -41,20 +41,20 @@ export const AR_TRANSLATIONS: Record<string, string> = {
 
   // Home Hero & Sections
   'home.bismillah': 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
-  'home.kicker': 'المصاحف الشريفة وأجزاء القرآن الكريم',
-  'home.heroTitle': 'أنِر قلبك بأجود طبعات المصاحف وأجزاء القرآن الكريم.',
+  'home.kicker': 'المصاحف الشريفة والكتب المتنوعة',
+  'home.heroTitle': 'أنِر قلبك وعقلك بأجود طبعات المصاحف والكتب المتنوعة.',
   'home.heroDesc':
-    'تصفّح مصاحف المدينة المنورة بالرسم العثماني، ومصاحف التجويد الملوّنة، وأجزاء القرآن المفردة للحفظ والتلاوة والإهداء. شحن مجاني للطلبات بقيمة 500 ج.م فأكثر.',
+    'تصفّح مصاحف المدينة المنورة بالرسم العثماني، ومصاحف التجويد الملوّنة، وأجزاء القرآن المفردة، إلى جانب مجموعة مميزة من الكتب المتنوعة في شتى المجالات للقراءة والحفظ والإهداء.',
   'home.browseAll': 'تصفح جميع الإصدارات',
   'home.shopBestsellers': 'الأكثر طلباً',
-  'home.perkShippingTitle': 'شحن مجاني فوق 500 ج.م',
-  'home.perkShippingDesc': 'تغليف لائق وآمن · 50 ج.م فقط للطلبات الأقل',
+  'home.perkShippingTitle': 'شحن سريع وآمن',
+  'home.perkShippingDesc': 'تغليف لائق وآمن لجميع المحافظات · 50 ج.م',
   'home.perkQualityTitle': 'طبعات موثّقة',
   'home.perkQualityDesc': 'رسم عثماني واضح وتشكيل دقيق وورق مريح للعين',
   'home.perkCheckoutTitle': 'الدفع عند الاستلام',
   'home.perkCheckoutDesc': 'اطلب مباشرة دون تسجيل دخول — وادفع نقداً عند الاستلام',
   'home.browseCategoryTitle': 'تصفح حسب القسم',
-  'home.browseCategorySub': 'اختر بين المصاحف الكاملة والأجزاء المفردة وعلب الهدايا',
+  'home.browseCategorySub': 'اختر بين المصاحف الكاملة والأجزاء المفردة والكتب المتنوعة وعلب الهدايا',
   'home.allCategories': 'جميع الأقسام',
   'home.featuredTitle': 'إصدارات مميزة',
   'home.featuredSub': 'مختاراتنا من أفخر المصاحف والمجموعات',
@@ -118,6 +118,7 @@ export const AR_TRANSLATIONS: Record<string, string> = {
   'book.alreadyInCart': 'يوجد {{count}} في',
   'book.cartLink': 'سلتك',
   'book.isbn': 'الرقم الدولي (ISBN)',
+  'book.isbnOptional': 'الرقم الدولي (ISBN) (اختياري)',
   'book.publisher': 'دار النشر',
   'book.published': 'تاريخ الإصدار',
   'book.pages': 'عدد الصفحات',
@@ -151,7 +152,7 @@ export const AR_TRANSLATIONS: Record<string, string> = {
 
   // Categories Page
   'categories.title': 'الأقسام والمجموعات',
-  'categories.subtitle': 'تصفح المصاحف الشريفة ومصاحف التجويد وأجزاء القرآن حسب القسم',
+  'categories.subtitle': 'تصفح المصاحف الشريفة ومصاحف التجويد وأجزاء القرآن والكتب المتنوعة حسب القسم',
   'categories.loading': 'جاري تحميل الأقسام...',
   'categories.emptyTitle': 'لا توجد أقسام بعد',
   'categories.emptyDesc': 'ستتوفر الأقسام قريباً بإذن الله.',
@@ -250,11 +251,11 @@ export const AR_TRANSLATIONS: Record<string, string> = {
   'auth.confirmPassword': 'تأكيد كلمة المرور',
   'auth.passwordMismatch': 'كلمتا المرور غير متطابقتين.',
   'auth.signingIn': 'جاري تسجيل الدخول...',
-  'auth.newToStore': 'جديد في دار غنيم للمصاحف؟',
+  'auth.newToStore': 'جديد في مكتبة الراقي؟',
   'auth.createAccountLink': 'أنشئ حساباً جديداً',
   'auth.welcomeBack': 'أهلاً بعودتك، {{name}}!',
   'auth.registerTitle': 'إنشاء حساب جديد',
-  'auth.registerSubtitle': 'انضم إلى دار غنيم لمتابعة طلباتك ومشاركة تقييماتك.',
+  'auth.registerSubtitle': 'انضم إلى مكتبة الراقي لمتابعة طلباتك ومشاركة تقييماتك.',
   'auth.phoneOptional': 'رقم الهاتف (اختياري)',
   'auth.creatingAccount': 'جاري إنشاء الحساب...',
   'auth.createAccountBtn': 'إنشاء الحساب',
@@ -478,6 +479,8 @@ export const AR_TRANSLATIONS: Record<string, string> = {
   'common.decreaseQty': 'إنقاص الكمية',
   'common.increaseQty': 'زيادة الكمية',
   'common.quantity': 'الكمية',
+  'common.missingRequiredFields': 'يرجى استكمال جميع البيانات المطلوبة بشكل صحيح.',
+  'common.missingRequiredFieldsList': 'البيانات المطلوبة مفقودة أو غير صحيحة: {{fields}}',
 
   // 404 Not Found
   'notFound.title': 'الصفحة غير موجودة',

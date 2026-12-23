@@ -1,13 +1,13 @@
 export const EN_TRANSLATIONS: Record<string, string> = {
   // Brand & Meta
-  'brand.name': 'Ghonim Mushaf House',
-  'brand.short': 'Ghonim',
-  'brand.admin': 'Ghonim Admin',
-  'brand.title': 'Ghonim Mushaf House — Sacred Editions & Quran Parts',
+  'brand.name': 'Al-Raqi Bookstore',
+  'brand.short': 'Al-Raqi',
+  'brand.admin': 'Al-Raqi Admin',
+  'brand.title': 'Al-Raqi Bookstore — Sacred Mushafs & General Books',
   'brand.tagline':
-    'Authentic Mushafs, Tajweed editions, and individual Quran parts (Ajza) crafted with reverence and precision. Free shipping on orders over 500 EGP.',
-  'brand.copyright': '© {{year}} Ghonim Mushaf House. All rights reserved.',
-  'brand.footerNote': 'Prices in EGP · Free shipping on orders 500 EGP+',
+    'Authentic Mushafs, Tajweed editions, and individual Quran parts (Ajza), alongside a diverse selection of general books across various fields.',
+  'brand.copyright': '© {{year}} Al-Raqi Bookstore. All rights reserved.',
+  'brand.footerNote': 'Prices in EGP',
 
   // Navigation & Header
   'nav.home': 'Home',
@@ -41,20 +41,20 @@ export const EN_TRANSLATIONS: Record<string, string> = {
 
   // Home Hero & Sections
   'home.bismillah': 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
-  'home.kicker': 'Sacred Editions & Quran Parts',
-  'home.heroTitle': 'Illuminate your heart with authentic Mushafs & Quran parts.',
+  'home.kicker': 'Sacred Mushafs & General Books',
+  'home.heroTitle': 'Enrich your heart and mind with authentic Mushafs & diverse books.',
   'home.heroDesc':
-    'Discover Madinah-script Mushafs, color-coded Tajweed editions, and individual Juz booklets for memorization, study, and gifting. Free shipping on orders of 500 EGP or more.',
+    'Discover Madinah-script Mushafs, color-coded Tajweed editions, and individual Juz booklets, alongside a curated collection of general books across many subjects for reading, study, and gifting.',
   'home.browseAll': 'Browse All Editions',
   'home.shopBestsellers': 'Most Requested',
-  'home.perkShippingTitle': 'Free Shipping 500+ EGP',
-  'home.perkShippingDesc': 'Carefully packaged · Flat 50 EGP on smaller orders',
+  'home.perkShippingTitle': 'Fast & Safe Delivery',
+  'home.perkShippingDesc': 'Carefully packaged across Egypt · Flat 50 EGP',
   'home.perkQualityTitle': 'Verified Scripts',
   'home.perkQualityDesc': 'Authentic Uthmani & Tajweed prints with clear diacritics',
   'home.perkCheckoutTitle': 'Cash on Delivery',
   'home.perkCheckoutDesc': 'Order directly without logging in — pay cash when it arrives',
   'home.browseCategoryTitle': 'Browse by Collection',
-  'home.browseCategorySub': 'Explore complete Mushafs, single Ajza, and gift sets',
+  'home.browseCategorySub': 'Explore complete Mushafs, single Ajza, general books, and gift sets',
   'home.allCategories': 'All collections',
   'home.featuredTitle': 'Featured Editions',
   'home.featuredSub': 'Carefully selected Mushafs and collector sets',
@@ -118,6 +118,7 @@ export const EN_TRANSLATIONS: Record<string, string> = {
   'book.alreadyInCart': '{{count}} already in your',
   'book.cartLink': 'cart',
   'book.isbn': 'ISBN',
+  'book.isbnOptional': 'ISBN (optional)',
   'book.publisher': 'Publisher',
   'book.published': 'Published',
   'book.pages': 'Pages',
@@ -151,7 +152,7 @@ export const EN_TRANSLATIONS: Record<string, string> = {
 
   // Categories Page
   'categories.title': 'Collections',
-  'categories.subtitle': 'Explore our sacred Mushafs, Tajweed editions, and Quran parts by collection',
+  'categories.subtitle': 'Explore our sacred Mushafs, Tajweed editions, Quran parts, and general books by collection',
   'categories.loading': 'Loading collections...',
   'categories.emptyTitle': 'No collections yet',
   'categories.emptyDesc': 'Check back soon for curated Mushaf collections.',
@@ -250,11 +251,11 @@ export const EN_TRANSLATIONS: Record<string, string> = {
   'auth.confirmPassword': 'Confirm Password',
   'auth.passwordMismatch': 'Passwords do not match.',
   'auth.signingIn': 'Signing in...',
-  'auth.newToStore': 'New to Ghonim Mushaf House?',
+  'auth.newToStore': 'New to Al-Raqi Bookstore?',
   'auth.createAccountLink': 'Create an account',
   'auth.welcomeBack': 'Welcome back, {{name}}!',
   'auth.registerTitle': 'Create an account',
-  'auth.registerSubtitle': 'Join Ghonim Mushaf House to track orders and share reviews.',
+  'auth.registerSubtitle': 'Join Al-Raqi Bookstore to track orders and share reviews.',
   'auth.phoneOptional': 'Phone Number (optional)',
   'auth.creatingAccount': 'Creating account...',
   'auth.createAccountBtn': 'Create Account',
@@ -478,6 +479,8 @@ export const EN_TRANSLATIONS: Record<string, string> = {
   'common.decreaseQty': 'Decrease quantity',
   'common.increaseQty': 'Increase quantity',
   'common.quantity': 'Quantity',
+  'common.missingRequiredFields': 'Please fill in all required fields correctly.',
+  'common.missingRequiredFieldsList': 'Required fields are missing or invalid: {{fields}}',
 
   // 404 Not Found
   'notFound.title': 'Page not found',

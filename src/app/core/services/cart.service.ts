@@ -1,6 +1,6 @@
 import { Injectable, computed, effect, signal } from '@angular/core';
 import { BookDto } from '../models/book.model';
-import { CartItem, FREE_SHIPPING_THRESHOLD, SHIPPING_FEE } from '../models/cart.model';
+import { CartItem, SHIPPING_FEE } from '../models/cart.model';
 
 const CART_KEY = 'bs_cart';
 
@@ -12,10 +12,8 @@ export class CartService {
   readonly count = computed(() => this._items().reduce((sum, i) => sum + i.quantity, 0));
   readonly isEmpty = computed(() => this._items().length === 0);
   readonly subtotal = computed(() => round2(this._items().reduce((sum, i) => sum + i.unitPrice * i.quantity, 0)));
-  readonly shipping = computed(() => (this.isEmpty() || this.subtotal() >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE));
+  readonly shipping = computed(() => (this.isEmpty() ? 0 : SHIPPING_FEE));
   readonly total = computed(() => round2(this.subtotal() + this.shipping()));
-  /** Amount left to unlock free shipping (0 when already free). */
-  readonly freeShippingRemaining = computed(() => Math.max(0, round2(FREE_SHIPPING_THRESHOLD - this.subtotal())));
 
   constructor() {
     effect(() => {

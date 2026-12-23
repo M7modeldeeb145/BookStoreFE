@@ -52,8 +52,8 @@ export class AdminCustomersComponent implements OnInit {
   whatsappChatUrl(phoneNumber: string, fullName: string): string {
     const greeting =
       this.i18n.lang() === 'ar'
-        ? `السلام عليكم أ/ ${fullName} — دار غنيم للمصاحف ۞`
-        : `Assalamu Alaikum ${fullName} — Ghonim Mushaf House ۞`;
+        ? `السلام عليكم أ/ ${fullName} — مكتبة الراقي ۞`
+        : `Assalamu Alaikum ${fullName} — Al-Raqi Bookstore ۞`;
     return buildWhatsAppChatUrl(phoneNumber, greeting);
   }
 

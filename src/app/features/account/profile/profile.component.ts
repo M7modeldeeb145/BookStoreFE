@@ -48,6 +48,7 @@ export class ProfileComponent implements OnInit {
   save(): void {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
+      this.notify.warning(this.i18n.t('common.missingRequiredFields'));
       return;
     }
     this.saving.set(true);

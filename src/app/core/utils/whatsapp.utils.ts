@@ -52,8 +52,8 @@ export function buildOrderWhatsAppUrl(
 
     lines = [
       fromCustomer
-        ? `السلام عليكم، قمت بعمل طلب جديد من *دار غنيم للمصاحف* ۞`
-        : `السلام عليكم أ/ *${addr.fullName}* ۞\nشكراً لطلبك من *دار غنيم للمصاحف*`,
+        ? `السلام عليكم، قمت بعمل طلب جديد من *مكتبة الراقي* ۞`
+        : `السلام عليكم أ/ *${addr.fullName}* ۞\nشكراً لطلبك من *مكتبة الراقي*`,
       '',
       `🧾 *رقم الطلب:* ${order.orderNumber}`,
       `📌 *الحالة:* ${STATUS_AR[order.status] ?? order.status}`,
@@ -77,8 +77,8 @@ export function buildOrderWhatsAppUrl(
 
     lines = [
       fromCustomer
-        ? `Assalamu Alaikum, I just placed a new order at *Ghonim Mushaf House* ۞`
-        : `Assalamu Alaikum *${addr.fullName}* ۞\nThank you for ordering from *Ghonim Mushaf House*`,
+        ? `Assalamu Alaikum, I just placed a new order at *Al-Raqi Bookstore* ۞`
+        : `Assalamu Alaikum *${addr.fullName}* ۞\nThank you for ordering from *Al-Raqi Bookstore*`,
       '',
       `🧾 *Order Number:* ${order.orderNumber}`,
       `📌 *Status:* ${order.status}`,

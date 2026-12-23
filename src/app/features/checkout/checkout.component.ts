@@ -71,6 +71,27 @@ export class CheckoutComponent implements OnInit {
   async placeOrder(): Promise<void> {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
+      const fieldLabels = [
+        { key: 'fullName', labelKey: 'checkout.fullName' },
+        { key: 'phoneNumber', labelKey: 'checkout.phone' },
+        { key: 'customerEmail', labelKey: 'checkout.emailOptional' },
+        { key: 'addressLine', labelKey: 'checkout.street' },
+        { key: 'city', labelKey: 'checkout.city' },
+        { key: 'country', labelKey: 'checkout.country' }
+      ] as const;
+      const invalidLabels = fieldLabels
+        .filter(f => this.form.controls[f.key].invalid)
+        .map(f => this.i18n.t(f.labelKey));
+      const sep = this.i18n.isRtl() ? '، ' : ', ';
+      const message = invalidLabels.length
+        ? this.i18n.t('common.missingRequiredFieldsList', { fields: invalidLabels.join(sep) })
+        : this.i18n.t('common.missingRequiredFields');
+      this.notify.warning(message);
+      setTimeout(() => {
+        const firstInvalid = document.querySelector<HTMLElement>('.checkout-forms .is-invalid');
+        firstInvalid?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        firstInvalid?.focus();
+      });
       return;
     }
     if (this.cart.isEmpty()) return;

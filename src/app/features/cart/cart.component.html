@@ -68,20 +68,6 @@
       <aside class="summary-card card card-body">
         <h3>{{ 'cart.orderSummary' | t }}</h3>
 
-        @if (cart.freeShippingRemaining() > 0) {
-          <div class="shipping-note alert alert-info mt-2">
-            {{ 'cart.freeShippingAdd' | t }}
-            <strong>{{ cart.freeShippingRemaining() | egp }}</strong>
-            {{ 'cart.freeShippingMore' | t }}
-          </div>
-        } @else {
-          <div class="shipping-note alert alert-success mt-2">
-            {{ 'cart.freeShippingUnlocked' | t }}
-            <strong>{{ 'cart.freeShippingLabel' | t }}</strong>
-            {{ 'cart.freeShippingOrders' | t:{ threshold: (freeThreshold | egp) } }}
-          </div>
-        }
-
         <div class="summary-lines">
           <div class="summary-row">
             <span>{{ 'cart.subtotalItems' | t:{ count: cart.count() } }}</span>
@@ -89,13 +75,7 @@
           </div>
           <div class="summary-row">
             <span>{{ 'cart.shipping' | t }}</span>
-            <span>
-              @if (cart.shipping() === 0) {
-                <strong class="text-success">{{ 'cart.free' | t }}</strong>
-              } @else {
-                {{ cart.shipping() | egp }}
-              }
-            </span>
+            <span>{{ cart.shipping() | egp }}</span>
           </div>
           <hr class="divider" />
           <div class="summary-row total-row">

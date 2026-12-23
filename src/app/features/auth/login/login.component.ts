@@ -37,6 +37,7 @@ export class LoginComponent {
   submit(): void {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
+      this.notify.warning(this.i18n.t('common.missingRequiredFields'));
       return;
     }
     this.submitting.set(true);

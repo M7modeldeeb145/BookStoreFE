@@ -1,5 +1,5 @@
 :root {
-  /* Color Palette — Ghonim Mushaf House (Andalusian Midnight Sapphire & Warm Gold) */
+  /* Color Palette — Al-Raqi Bookstore (Andalusian Midnight Sapphire & Warm Gold) */
   --bg: #071222;
   --surface: #0e1e36;
   --surface-glass: rgba(14, 30, 54, 0.88);
@@ -52,7 +52,7 @@
   --shadow-lg: 0 20px 46px rgba(0, 0, 0, 0.55);
 
   --container: 1240px;
-  --header-h: 70px;
+  --header-h: 78px;
   color-scheme: dark;
 }
 
